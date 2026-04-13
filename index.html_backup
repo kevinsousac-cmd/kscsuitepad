@@ -1,0 +1,1626 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuitePad</title>
+  <link rel="stylesheet" href="style.css?v=1000" />
+</head>
+<body>
+  <div id="tablet" aria-label="Tablet">
+    <div id="screen" aria-label="Tablet screen">
+      <div id="slide-container" aria-label="Slide container">
+        <div id="slide-breakfast" class="slide active" style="background-image: url('frustuck.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+          <div class="title-overlay">
+            <h1>In-Room Dining Frühstück</h1>
+          </div>
+        </div>
+        <div id="slide-speisekarte" class="slide" style="background-image: url('speisekarte.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+          <div class="title-overlay">
+            <h1>In-Room Dining Speisekarte</h1>
+          </div>
+        </div>
+        <div id="slide-nachtkarte" class="slide" style="background-image: url('nachtkarte.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+          <div class="title-overlay">
+            <h1>In-Room Dining Nachtkarte</h1>
+          </div>
+        </div>
+
+        <div id="nav-zone-left" class="nav-zone nav-zone-left" aria-label="Previous slide" role="button"></div>
+        <div id="nav-zone-right" class="nav-zone nav-zone-right" aria-label="Next slide" role="button"></div>
+        <button id="arrow-left" class="arrow" aria-label="Previous slide">&lt;</button>
+        <button id="arrow-right" class="arrow" aria-label="Next slide">&gt;</button>
+      </div>
+
+      <div id="time-info" aria-label="Time until next menu"></div>
+
+      <div id="page-breakfast" class="page" data-title="PAGE 01 - Frühstück Hauptseite">
+        <div class="internal-top-bar">
+            <button id="page-breakfast-back" class="internal-back-btn" aria-label="Zurück">
+              <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+            </button>
+          <img class="internal-top-logo" src="baur-au-lac.jpg" alt="Baur au Lac" />
+        </div>
+        <div class="breakfast-layout">
+          <div class="breakfast-sidebar">
+            <div class="breakfast-sidebar-menu">
+              <button id="breakfast-menu-kontinental" class="breakfast-menu-item aptos-25" type="button">KONTINENTALES FRÜHSTÜCK</button>
+              <button id="breakfast-menu-amerikanisch" class="breakfast-menu-item aptos-25" type="button">AMERIKANISCHES FRÜHSTÜCK</button>
+              <button id="breakfast-menu-bauraulac" class="breakfast-menu-item aptos-25" type="button">BAUR AU LAC FRÜHSTÜCK</button>
+              <button id="breakfast-menu-alacarte" class="breakfast-menu-item aptos-25" type="button">FRÜHSTÜCK À LA CARTE</button>
+            </div>
+          </div>
+          <div class="breakfast-content">
+            <div id="breakfast-default-content">
+              <img class="breakfast-main-image" src="breakfast 1.jpg" alt="Frühstück" />
+              <h2 class="breakfast-main-title aptos-20-bold">In-Room Dining Frühstück</h2>
+              <p class="breakfast-main-text aptos-12">Liebe Gäste, geniessen Sie unser exzellentes Frühstück in Ihrem Zimmer.</p>
+              <p class="breakfast-main-text aptos-14-bold">Wir sind täglich von 06.00 bis 11.30 Uhr für Sie da.<br><br></p>
+
+              <p class="breakfast-main-text aptos-12">
+                Fleischdeklaration:<br>
+                Kalbs Würstchen: Schweiz, Schinken Schwein: Schweiz, Speck Schwein: Schweiz, Rohschinken Schwein: Italien, Serrano Schinken Schwein: Spanien, Bündner Rohschinken Schwein: Schweiz, Bündnerfleisch Rind: Schweiz, Stubenküken: Frankreich, Rinds Bolognese: Australien**, Rindsfilet: Australien**, Wagyu Burger: USA**, Kalbsgeschnetzeltes: Schweiz, Kalbsschnitzel: Schweiz, Pouletbrust: Schweiz, Lamm: Schottland, Irland<br>
+                **Kann mit Hormonen und/oder Antibiotika erzeugt worden sein
+              </p>
+
+              <p class="breakfast-main-text aptos-12">
+                Fischdeklaration:<br>
+                Riesenkrevetten: Zucht Vietnam, Balik Lachs: Zucht Norwegen, Lachs: Zucht Irland, Geräucherter Lachs: Zucht Schottland, Wolfsbarsch: Zucht Griechenland, Kaviar: Zucht Deutschland<br>
+                Wenn nicht anders deklariert, sind sämtliche Fische aus Wildfang.
+              </p>
+
+              <p class="breakfast-main-text aptos-12">Brotdeklaration:<br>Brot &amp; Feinbackwaren: Schweiz</p>
+            </div>
+            <div id="breakfast-alacarte-content" class="breakfast-selection-content">
+              <!-- Página principal em branco para FRÜHSTÜCK À LA CARTE -->
+              <div class="alacarte-grid" id="alacarte-grid">
+                <div class="alacarte-card" data-target="alacarte-heisse-getraenke">Heisse Getränke</div>
+                <div class="alacarte-card" data-target="alacarte-safte-smoothies">Safte & Smoothies</div>
+                <div class="alacarte-card" data-target="alacarte-brotauswahl">Brotauswahl</div>
+                <div class="alacarte-card" data-target="alacarte-cerealien">Cerealien</div>
+                <div class="alacarte-card" data-target="alacarte-warme-speisen">Warme Speisen</div>
+                <div class="alacarte-card" data-target="alacarte-eierspeisen">Eierspeisen</div>
+                <div class="alacarte-card" data-target="alacarte-aufschnitt-wurste">Aufschnitt & Wurste</div>
+                <div class="alacarte-card" data-target="alacarte-kase-milchprodukte">Kase & Milchprodukte</div>
+                <div class="alacarte-card" data-target="alacarte-fruchte">Fruchte</div>
+              </div>
+
+              <!-- Detalhes de cada opção À LA CARTE -->
+              <div class="alacarte-detail" id="alacarte-heisse-getraenke" style="display:none;">
+                <button class="screen-top-left-arrow" aria-label="Zurück" style="position:absolute;top:20px;left:20px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+                </button>
+                <h2>Heiße Getränke</h2>
+                <div class="detail-option-grid">
+                  <button class="detail-option-btn" id="alacarte-getraenk-kaffee">Kaffee</button>
+                  <button class="detail-option-btn" id="alacarte-getraenk-tee">Tee</button>
+                  <button class="detail-option-btn" id="alacarte-getraenk-schokolade">Schokolade</button>
+                  <button class="detail-option-btn" id="alacarte-getraenk-milch">Milch</button>
+                </div>
+              </div>
+              <div class="alacarte-detail" id="alacarte-safte-smoothies" style="display:none;">
+                <button class="screen-top-left-arrow" aria-label="Zurück" style="position:absolute;top:20px;left:20px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+                </button>
+                <h2>Säfte & Smoothies</h2>
+              </div>
+              <div class="alacarte-detail" id="alacarte-brotauswahl" style="display:none;">
+                <button class="screen-top-left-arrow" aria-label="Zurück" style="position:absolute;top:20px;left:20px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+                </button>
+                <h2>Brotauswahl</h2>
+              </div>
+              <div class="alacarte-detail" id="alacarte-cerealien" style="display:none;">
+                <button class="screen-top-left-arrow" aria-label="Zurück" style="position:absolute;top:20px;left:20px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+                </button>
+                <h2>Cerealien</h2>
+              </div>
+              <div class="alacarte-detail" id="alacarte-warme-speisen" style="display:none;">
+                <button class="screen-top-left-arrow" aria-label="Zurück" style="position:absolute;top:20px;left:20px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+                </button>
+                <h2>Warme Speisen</h2>
+              </div>
+              <div class="alacarte-detail" id="alacarte-eierspeisen" style="display:none;">
+                <button class="screen-top-left-arrow" aria-label="Zurück" style="position:absolute;top:20px;left:20px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+                </button>
+                <h2>Eierspeisen</h2>
+              </div>
+              <div class="alacarte-detail" id="alacarte-aufschnitt-wurste" style="display:none;">
+                <button class="screen-top-left-arrow" aria-label="Zurück" style="position:absolute;top:20px;left:20px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+                </button>
+                <h2>Aufschnitt & Würste</h2>
+              </div>
+              <div class="alacarte-detail" id="alacarte-kase-milchprodukte" style="display:none;">
+                <button class="screen-top-left-arrow" aria-label="Zurück" style="position:absolute;top:20px;left:20px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+                </button>
+                <h2>Käse & Milchprodukte</h2>
+              </div>
+              <div class="alacarte-detail" id="alacarte-fruchte" style="display:none;">
+                <button class="screen-top-left-arrow" aria-label="Zurück" style="position:absolute;top:20px;left:20px;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+                </button>
+                <h2>Früchte</h2>
+              </div>
+            </div>
+            <div id="breakfast-empty-content" class="breakfast-empty-content">
+              <div id="breakfast-kontinental-content" class="breakfast-selection-content">
+                <h2 class="aptos-20-bold">Kontinentales Frühstück</h2>
+                <p class="breakfast-selection-intro aptos-12">Das kontinentale Frühstück beinhaltet Ihre Auswahl aus:</p>
+                <ul class="breakfast-selection-bullets aptos-12">
+                  <li>KAFFEE, TEE ODER SCHOKOLADE</li>
+                  <li>FRISCHER ORANGENSAFT</li>
+                  <li>BRÖTCHEN, CROISSANT</li>
+                  <li>MARMELADE, HONIG UND BUTTER</li>
+                </ul>
+                <div class="breakfast-image-action-row">
+                  <img class="breakfast-selection-image" src="Kontinentales Fruhstuck.jpg" alt="Kontinentales Frühstück" />
+                  <div class="breakfast-action-side">
+                    <p class="breakfast-price-tag">CHF 44</p>
+                    <button class="breakfast-image-side-button" type="button" aria-label="Mehr">+</button>
+                  </div>
+                </div>
+              </div>
+              <div id="breakfast-amerikanisch-content" class="breakfast-selection-content">
+                <h2 class="aptos-20-bold">Amerikanisches Frühstück</h2>
+                <p class="breakfast-selection-intro aptos-12">Das amerikanische Frühstück beinhaltet Ihre Auswahl aus:</p>
+                <ul class="breakfast-selection-bullets aptos-12">
+                  <li>KAFFEE, TEE ODER SCHOKOLADE</li>
+                  <li>FRISCHER ORANGENSAFT</li>
+                  <li>BRÖTCHEN, CROISSANT, DÄNISCHER PLUNDER, MUFFIN</li>
+                  <li>MARMELADE, HONIG UND BUTTER</li>
+                  <li>CEREALIEN MIT MILCH</li>
+                  <li>EIERSPEISE, ZUBEREITET NACH WAHL</li>
+                </ul>
+                <div class="breakfast-image-action-row">
+                  <img class="breakfast-selection-image" src="amerikanischesfruhstuck.png" alt="Amerikanisches Frühstück" />
+                  <div class="breakfast-action-side">
+                    <p class="breakfast-price-tag">CHF 56</p>
+                    <button class="breakfast-image-side-button" type="button" aria-label="Mehr">+</button>
+                  </div>
+                </div>
+              </div>
+              <div id="breakfast-placeholder-content" class="breakfast-selection-content">
+                <h2 class="aptos-20-bold">Baur au Lac Frühstück</h2>
+                <p class="breakfast-selection-intro aptos-12">Das "Baur au Lac" Frühstück beinhaltet ihre Wahl von:</p>
+                <ul class="breakfast-selection-bullets aptos-12">
+                  <li>KAFFEE, TEE ODER SCHOKOLADE</li>
+                  <li>FRISCHER ORANGENSAFT</li>
+                  <li>EXOTISCHE FRÜCHTE, FRISCHE MELONE, HAUSGEMACHTES BIRCHERMÜESLI</li>
+                  <li>BRÖTCHEN, CROISSANT, DÄNISCHER PLUNDER, MUFFIN</li>
+                  <li>MARMELADE, HONIG UND BUTTER</li>
+                  <li>EIERSPEISE, ZUBEREITET NACH WAHL</li>
+                  <li>KÄSETELLER</li>
+                </ul>
+                <div class="breakfast-image-action-row">
+                  <img class="breakfast-selection-image" src="bauraulacfruhstuck.png" alt="Baur au Lac Frühstück" />
+                  <div class="breakfast-action-side">
+                    <p class="breakfast-price-tag">CHF 59</p>
+                    <button class="breakfast-image-side-button" type="button" aria-label="Mehr">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="breakfast-order-summary-bar" class="breakfast-order-summary-bar">
+              <div class="breakfast-order-summary-right">
+                <span id="breakfast-order-summary-total" class="breakfast-order-summary-total">CHF 0</span>
+                <button id="breakfast-order-summary-weiter" class="breakfast-order-summary-weiter" type="button">WEITER</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="leave-shop-backdrop" class="leave-shop-backdrop" aria-hidden="true"></div>
+        <div id="leave-shop-modal" class="leave-shop-modal" aria-label="Shop verlassen bestätigen" data-title="POPUP 01 - Shop verlassen bestätigen">
+          <h2 class="leave-shop-title">Achtung</h2>
+          <p class="leave-shop-text">Ihr Warenkorb enthält noch Artikel. Sind Sie sicher, dass Sie den Shop verlassen möchten?</p>
+          <div class="leave-shop-footer">
+            <button id="leave-shop-cancel" class="popup-btn-abbrechen" type="button">ABBRECHEN</button>
+            <button id="leave-shop-ok" class="popup-btn-weiter enabled" type="button">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-speisekarte" class="page" data-title="PAGE 02 - Speisekarte Hauptseite">
+        <div class="internal-top-bar">
+          <button id="page-speisekarte-back" class="internal-back-btn" aria-label="Zurück">
+            <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+          </button>
+          <img class="internal-top-logo" src="baur-au-lac.jpg" alt="Baur au Lac" />
+        </div>
+        <div class="speisekarte-layout">
+          <div class="speisekarte-sidebar">
+          </div>
+          <div class="speisekarte-content">
+          </div>
+        </div>
+      </div>
+
+      <div id="page-nachtkarte" class="page" data-title="PAGE 03 - Nachtkarte Hauptseite">
+        <div class="internal-top-bar">
+          <button id="page-nachtkarte-back" class="internal-back-btn" aria-label="Zurück">
+            <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+          </button>
+          <img class="internal-top-logo" src="baur-au-lac.jpg" alt="Baur au Lac" />
+        </div>
+        <div class="nachtkarte-layout">
+          <div class="nachtkarte-sidebar">
+          </div>
+          <div class="nachtkarte-content">
+          </div>
+        </div>
+      </div>
+
+      <div id="page-order-confirm" class="page" data-title="PAGE 04 - Bestellübersicht">
+        <div class="internal-top-bar">
+          <button id="page-order-confirm-back" class="internal-back-btn" aria-label="Zurück">
+            <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+          </button>
+          <img class="internal-top-logo" src="baur-au-lac.jpg" alt="Baur au Lac" />
+        </div>
+        <div class="order-confirm-layout">
+          <div class="order-confirm-column order-confirm-summary">
+            <h2 class="order-confirm-title">Bestellübersicht</h2>
+            <p class="order-confirm-intro">Bestellung</p>
+            <div class="order-confirm-divider"></div>
+            <div id="order-confirm-cart-list" class="order-confirm-cart-list"></div>
+            <div class="order-confirm-summary-footer">
+              <span class="order-confirm-grand-label">Gesamtsumme</span>
+              <span id="order-confirm-grand-total" class="order-confirm-grand-total">CHF 0</span>
+            </div>
+          </div>
+          <div class="order-confirm-column order-confirm-comment">
+            <p class="order-confirm-intro">Kommentar</p>
+            <div id="order-confirm-comment-box" class="order-confirm-comment-box" contenteditable="true" spellcheck="true" aria-label="Kommentar bearbeiten" data-virtual-keyboard="true">
+              <div id="order-confirm-comment-list" class="order-confirm-comment-list"></div>
+            </div>
+            <div class="order-confirm-comment-footer">
+              <button id="order-confirm-weiter" class="breakfast-order-summary-weiter" type="button">WEITER</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-order-next" class="page" data-title="PAGE 05 - Zeit auswählen">
+        <div class="internal-top-bar">
+          <button id="page-order-next-back" class="internal-back-btn" aria-label="Zurück">
+            <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+          </button>
+          <img class="internal-top-logo" src="baur-au-lac.jpg" alt="Baur au Lac" />
+        </div>
+        <div class="order-next-layout">
+          <h2 class="order-next-title">Zeit auswählen</h2>
+          <p class="order-next-intro">Für wann möchten sie bestellen bzw. anfragen?</p>
+          <div class="order-next-options">
+            <div class="order-next-option-wrapper">
+              <label class="order-next-option">
+                <input type="checkbox" name="order-next-time" value="asap" />
+                <span>so bald wie möglich</span>
+              </label>
+              <div id="order-next-asap-message" class="order-next-availability-message">Dieser service ist zwischen 6:00h und 11:00h verfügbar.</div>
+            </div>
+            <div class="order-next-later-option-row">
+              <label class="order-next-option">
+                <input type="checkbox" name="order-next-time" value="later" />
+                <span>später</span>
+              </label>
+              <div id="order-next-later-selector" class="order-next-later-selector">
+                <div class="order-next-selector-group">
+                  <div id="order-next-date-wheel" class="order-next-wheel order-next-wheel-date" aria-label="Datum auswählen"></div>
+                  <div id="order-next-hour-wheel" class="order-next-wheel" aria-label="Stunde auswählen"></div>
+                  <div id="order-next-minute-wheel" class="order-next-wheel" aria-label="Minute auswählen"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="order-next-comment-section">
+            <p class="order-next-comment-title">Kommentar</p>
+            <div id="order-next-comment-box" class="order-next-comment-box" contenteditable="true" spellcheck="true" aria-label="Kommentar bearbeiten" data-virtual-keyboard="true"></div>
+          </div>
+          <div class="order-next-footer">
+            <button id="order-next-weiter" class="breakfast-order-summary-weiter" type="button">WEITER</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-order-send" class="page" style="display:none" data-title="PAGE 06 - Bestätigungsoption wählen">
+        <div class="internal-top-bar">
+          <button id="page-order-send-back" class="internal-back-btn" aria-label="Zurück">
+            <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="#0b1b2b"><path d="M11 9H7.83l1.88-1.88a1 1 0 0 0-1.42-1.42l-3.59 3.59a1 1 0 0 0 0 1.41l3.59 3.59a1 1 0 0 0 1.42-1.42L7.83 11H11c3.31 0 6 2.69 6 6a1 1 0 0 0 2 0c0-4.42-3.58-8-8-8z"/></svg>
+          </button>
+          <img class="internal-top-logo" src="baur-au-lac.jpg" alt="Baur au Lac" />
+        </div>
+        <div style="flex:1;position:relative;background:#ffffff;overflow:hidden;">
+          <div class="order-send-layout">
+            <h2 class="order-send-title">Bestätigungsoption wählen</h2>
+            <p class="order-send-intro">Wie möchten sie Rückmeldung von uns erhalten?</p>
+            <div class="order-send-options">
+              <label class="order-send-option">
+                <input type="checkbox" name="order-send-contact" value="anruf" />
+                <span>Anruf auf dem Zimmer</span>
+              </label>
+              <label class="order-send-option">
+                <input type="checkbox" name="order-send-contact" value="email" />
+                <span>E-Mail</span>
+                <div id="order-send-email-box" class="order-send-text-input" contenteditable="true" spellcheck="false" aria-label="E-Mail eingeben" data-virtual-keyboard="true"></div>
+              </label>
+              <label class="order-send-option">
+                <input type="checkbox" name="order-send-contact" value="sms" />
+                <span>SMS</span>
+                <div id="order-send-sms-box" class="order-send-text-input" contenteditable="true" spellcheck="false" aria-label="Telefonnummer eingeben" data-virtual-keyboard="true"></div>
+              </label>
+            </div>
+          </div>
+          <p class="order-send-note">Wir speichern Ihre kontakdaten nur, um sie zu benachrichtigen und loschen sie wieder sobald ihre anfrage erfult wurde.<span id="order-send-note-more" class="order-send-note-more">Erfahren sie mehr daruber wie wir mit igren daten umgehen.</span></p>
+          <button id="order-send-absenden" class="breakfast-order-summary-weiter" type="button" style="position:absolute;right:32px;bottom:28px;">ABSENDEN</button>
+        </div>
+        <div id="order-send-privacy-backdrop" class="order-send-privacy-backdrop" aria-hidden="true"></div>
+        <div id="order-send-privacy-modal" class="order-send-privacy-modal" aria-label="Datenschutzhinweis" data-title="POPUP 02 - Datenschutzhinweis">
+          <div class="order-send-privacy-content">
+            <img class="order-send-privacy-logo" src="suitpad.png" alt="SuitePad Logo" />
+            <h3 class="order-send-privacy-title">Datenschutzinformation gemäß Art. 13, 14 DSGVO</h3>
+
+            <p class="order-send-privacy-text">Diese Datenschutzinformation unterrichtet Sie über die Verarbeitung Ihrer persönlichen Daten bei der Nutzung der digitalen Gästemappe. Die verantwortliche Stelle der Verarbeitung ist das Hotel. Zu Ihren persönlichen Daten gehören gem. Art. 4 Nr. 1 DSGVO alle Informationen, die sich auf Ihre Person beziehen oder beziehen lassen.</p>
+
+            <h4 class="order-send-privacy-section-title">Persönliche Informationen und personenbezogene Daten</h4>
+            <p class="order-send-privacy-text">Während der Nutzung der Gästemappe erheben und verarbeiten wir Informationen, wenn Sie z.B. Bestellungen von Hoteldienstleistungen über die Gästemappe vornehmen.</p>
+            <p class="order-send-privacy-text">Zu den gespeicherten Daten können gehören:</p>
+            <ul class="order-send-privacy-list">
+              <li>Vor- und Nachname</li>
+              <li>E-Mailadresse</li>
+              <li>Telefonnummer</li>
+            </ul>
+            <p class="order-send-privacy-text">Weiterhin erhalten wir als Dienstleister vom Hotel ggf. Ihre personenbezogenen Daten zur personalisierten und automatisierten Kommunikation. Dazu gehören:</p>
+            <ul class="order-send-privacy-list">
+              <li>Name</li>
+              <li>Geschlecht</li>
+              <li>Nationalität</li>
+            </ul>
+
+            <h4 class="order-send-privacy-section-title">Zwecke und Rechtsgrundlage der Erhebung und Verarbeitung</h4>
+            <p class="order-send-privacy-text">Die Rechtsgrundlage der Verarbeitung ergibt sich aus Art. 6 Abs. 1 (b) DSGVO zur Erfüllung des auf Grundlage der Anfrage des Gastes beruhenden Vertrages.</p>
+            <p class="order-send-privacy-text">Die genannten Daten werden zur Abwicklung, Kommunikation und Abrechnung der getätigten Bestellungen verwendet. Sofern weitere Service-Leistungen in Anspruch genommen werden, werden in der Regel nur solche Daten erhoben, die wir zur Erbringung der Leistungen benötigen.</p>
+            <p class="order-send-privacy-text">Eine Verarbeitung Ihrer Daten für andere als die genannten Zwecke erfolgt nur, soweit diese gem. Art. 6 Abs. 4 DSGVO zulässig und mit den ursprünglichen Zwecken des Vertragsverhältnisses vereinbar sind. Wir werden Sie vor einer derartigen Weiterverarbeitung Ihrer Daten informieren.</p>
+
+            <h4 class="order-send-privacy-section-title">Ihre Datenschutzrechte</h4>
+            <p class="order-send-privacy-text">Sie haben ein Recht auf Auskunft über die zu Ihrer Person gespeicherten personenbezogenen Daten, über die Zwecke der Verarbeitung, über eventuelle Übermittlungen an andere Stellen und über die Dauer der Speicherung.</p>
+            <p class="order-send-privacy-text">Sollten Daten unrichtig sein oder für die Zwecke, für die sie erhoben worden sind, nicht mehr erforderlich sein, können Sie die Berichtigung, Löschung oder Einschränkung der Verarbeitung verlangen. Weiterhin haben Sie das Recht auf Datenübertragbarkeit. Soweit in den Verarbeitungsverfahren vorgesehen, können Sie Ihre Daten auch selbst einsehen und ggf. korrigieren.</p>
+            <p class="order-send-privacy-text">Sollten sich aus Ihrer besonderen persönlichen Situation Gründe gegen eine Verarbeitung Ihrer personenbezogenen Daten ergeben, können Sie, soweit die Verarbeitung auf ein berechtigtes Interesse gestützt ist, dieser widersprechen. Wir werden in einem solchen Fall Ihre Daten nur dann verarbeiten, wenn hierfür besondere zwingende Interessen bestehen.</p>
+            <p class="order-send-privacy-text">Bei Fragen zu Ihren Rechten und zur Wahrnehmung Ihrer Rechte wenden Sie sich bitte an die Hotelleitung.</p>
+
+            <h4 class="order-send-privacy-section-title">Übermittlung Ihrer persönlichen Informationen</h4>
+            <p class="order-send-privacy-text">Ihre persönlichen Daten werden an externe Stellen nur insoweit übermittelt oder offenbart, als dies durch eine Rechtsnorm vorgeschrieben oder zur Erfüllung des mit Ihnen abgeschlossenen Vertrages erforderlich ist.</p>
+            <p class="order-send-privacy-text">Ihre persönlichen Daten und Informationen können vom Hotel auch Auftragnehmern, die für uns eine Dienstleistung erbringen, für Marketingaktivitäten übermittelt werden. Sollte dafür Ihre Einwilligung oder eine gesonderte Unterrichtung erforderlich sein, werden wir vorher Ihre Einwilligung einholen bzw. Sie rechtzeitig vorher darüber unterrichten.</p>
+            <p class="order-send-privacy-text">Sie können natürlich der Nutzung der E-Mail-Adresse zu Werbezwecken jetzt und jederzeit widersprechen. Bitte wenden Sie sich dafür an das Hotel.</p>
+
+            <h4 class="order-send-privacy-section-title">Beschwerden über die Verarbeitung Ihrer personenbezogenen Daten</h4>
+            <p class="order-send-privacy-text">Sollten Sie Bedenken oder eine Frage zu der Verarbeitung Ihrer personenbezogenen Daten und Informationen haben, können Sie sich an die Hotelleitung wenden. Weiterhin können Sie Ihre Beschwerde auch an die Aufsichtsbehörde für Datenschutz richten.</p>
+
+            <h4 class="order-send-privacy-section-title">Datenschutzbeauftragter</h4>
+            <p class="order-send-privacy-text">Um die Kontaktdaten des zuständigen Datenschutzbeauftragten zu erhalten, wenden Sie sich bitte an das Hotel.</p>
+
+            <h4 class="order-send-privacy-section-title">Dauer der Speicherung</h4>
+            <p class="order-send-privacy-text">Ihre personenbezogenen Daten werden nur gespeichert, solange die Kenntnis der Daten für die Zwecke des Vertragsverhältnisses oder die Zwecke, für die sie erhoben worden sind, erforderlich ist oder gesetzliche oder vertragliche Aufbewahrungsvorschriften bestehen.</p>
+            <p class="order-send-privacy-text">Unterschiedliche gesetzliche Aufbewahrungsfristen ergeben sich aus steuerrechtlichen und handelsrechtlichen Vorschriften und reichen für steuerrechtlich relevante Unterlagen und Belege bis zu zehn Jahren.</p>
+          </div>
+          <button id="order-send-privacy-ok" class="breakfast-order-summary-weiter order-send-privacy-ok" type="button">OK</button>
+        </div>
+        <div id="order-send-success-backdrop" class="order-send-success-backdrop" aria-hidden="true"></div>
+        <div id="order-send-success-modal" class="order-send-success-modal" aria-label="Bestellung erfolgreich" data-title="POPUP 03 - Bestellung erfolgreich">
+          <h3 class="order-send-success-title">Vielen Dank!</h3>
+          <p class="order-send-success-intro">Ihre bestellung wurde erfolgreich ubermittelt. Wir werden uns in Kurze mit ignen in verbundyng setzen.</p>
+          <button id="order-send-success-ok" class="breakfast-order-summary-weiter order-send-success-ok" type="button">SCHLIESSEN</button>
+        </div>
+      </div>
+
+      <div id="virtual-keyboard" class="virtual-keyboard" aria-label="Tablet Tastatur">
+        <button id="virtual-keyboard-close" class="virtual-keyboard-close" type="button" aria-label="Tastatur schliessen">X</button>
+        <div class="virtual-keyboard-row">
+          <button class="virtual-key" data-char-key="1" type="button">1</button>
+          <button class="virtual-key" data-char-key="2" type="button">2</button>
+          <button class="virtual-key" data-char-key="3" type="button">3</button>
+          <button class="virtual-key" data-char-key="4" type="button">4</button>
+          <button class="virtual-key" data-char-key="5" type="button">5</button>
+          <button class="virtual-key" data-char-key="6" type="button">6</button>
+          <button class="virtual-key" data-char-key="7" type="button">7</button>
+          <button class="virtual-key" data-char-key="8" type="button">8</button>
+          <button class="virtual-key" data-char-key="9" type="button">9</button>
+          <button class="virtual-key" data-char-key="0" type="button">0</button>
+          <button class="virtual-key" data-char-key="+" type="button">+</button>
+          <button class="virtual-key" data-char-key="@" type="button">@</button>
+          <button class="virtual-key action" data-key="backspace" type="button">Delete</button>
+        </div>
+        <div class="virtual-keyboard-row">
+          <button class="virtual-key" data-char-key="q" type="button">q</button>
+          <button class="virtual-key" data-char-key="w" type="button">w</button>
+          <button class="virtual-key" data-char-key="e" type="button">e</button>
+          <button class="virtual-key" data-char-key="r" type="button">r</button>
+          <button class="virtual-key" data-char-key="t" type="button">t</button>
+          <button class="virtual-key" data-char-key="z" type="button">z</button>
+          <button class="virtual-key" data-char-key="u" type="button">u</button>
+          <button class="virtual-key" data-char-key="i" type="button">i</button>
+          <button class="virtual-key" data-char-key="o" type="button">o</button>
+          <button class="virtual-key" data-char-key="p" type="button">p</button>
+          <button class="virtual-key" data-char-key="ü" type="button">ü</button>
+        </div>
+        <div class="virtual-keyboard-row">
+          <button class="virtual-key" data-char-key="a" type="button">a</button>
+          <button class="virtual-key" data-char-key="s" type="button">s</button>
+          <button class="virtual-key" data-char-key="d" type="button">d</button>
+          <button class="virtual-key" data-char-key="f" type="button">f</button>
+          <button class="virtual-key" data-char-key="g" type="button">g</button>
+          <button class="virtual-key" data-char-key="h" type="button">h</button>
+          <button class="virtual-key" data-char-key="j" type="button">j</button>
+          <button class="virtual-key" data-char-key="k" type="button">k</button>
+          <button class="virtual-key" data-char-key="l" type="button">l</button>
+          <button class="virtual-key" data-char-key="ö" type="button">ö</button>
+          <button class="virtual-key" data-char-key="ä" type="button">ä</button>
+        </div>
+        <div class="virtual-keyboard-row">
+          <button id="virtual-keyboard-shift" class="virtual-key action" data-key="shift" type="button">Shift</button>
+          <button class="virtual-key" data-char-key="y" type="button">y</button>
+          <button class="virtual-key" data-char-key="x" type="button">x</button>
+          <button class="virtual-key" data-char-key="c" type="button">c</button>
+          <button class="virtual-key" data-char-key="v" type="button">v</button>
+          <button class="virtual-key" data-char-key="b" type="button">b</button>
+          <button class="virtual-key" data-char-key="n" type="button">n</button>
+          <button class="virtual-key" data-char-key="m" type="button">m</button>
+          <button class="virtual-key" data-char-key="," type="button">,</button>
+          <button class="virtual-key" data-char-key="." type="button">.</button>
+          <button class="virtual-key" data-char-key="-" type="button">-</button>
+        </div>
+        <div class="virtual-keyboard-row">
+          <button class="virtual-key space" data-key="space" type="button">Space</button>
+          <button class="virtual-key action" data-key="enter" type="button">Enter</button>
+        </div>
+      </div>
+
+      <div id="half-popup-backdrop" class="half-popup-backdrop" aria-hidden="true"></div>
+      <div id="half-popup" class="half-popup" aria-label="Popup" data-title="POPUP 04 - Getränk wählen">
+        <h2 class="popup-title">Getränk Wählen</h2>
+        <p class="popup-intro">Bitte wählen Sie eine Getränkekategorie</p>
+        <div class="popup-options">
+          <button class="popup-option-btn" data-popup-option>
+            <span class="popup-checkbox">
+              <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="popup-option-label">Kaffee</span>
+          </button>
+          <button class="popup-option-btn" data-popup-option>
+            <span class="popup-checkbox">
+              <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="popup-option-label">Tee</span>
+          </button>
+          <button class="popup-option-btn" data-popup-option>
+            <span class="popup-checkbox">
+              <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="popup-option-label">Schokolade</span>
+          </button>
+        </div>
+        <div class="popup-footer">
+          <button class="popup-btn-abbrechen" id="popup-abbrechen">ABBRECHEN</button>
+          <button class="popup-btn-weiter" id="popup-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-2" class="half-popup" aria-label="Popup 2" data-title="POPUP 05 - Kaffee Auswahl">
+        <div class="popup-2-body">
+          <h2 class="popup-title">Kaffee Auswahl</h2>
+          <p class="popup-intro">Bitte wählen Sie Ihren Kaffee</p>
+          <div class="popup-2-options">
+            <button class="popup-option-btn" data-popup2-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Espresso</span>
+            </button>
+            <button class="popup-option-btn" data-popup2-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Doppelter Espresso</span>
+            </button>
+            <button class="popup-option-btn" data-popup2-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Americano</span>
+            </button>
+            <button class="popup-option-btn" data-popup2-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Kaffee Portion</span>
+            </button>
+            <button class="popup-option-btn" data-popup2-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Espresso Macchiato</span>
+            </button>
+            <button class="popup-option-btn" data-popup2-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Cappuccino</span>
+            </button>
+            <button class="popup-option-btn" data-popup2-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Latte Macchiato</span>
+            </button>
+          </div>
+          <div class="popup-2-decaf">
+            <span class="popup-2-decaf-title">ENTKOFFEINIERT</span>
+            <div class="popup-2-decaf-row">
+              <label class="popup-switch" for="popup2-decaf-toggle">
+                <input type="checkbox" id="popup2-decaf-toggle">
+                <span class="popup-switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="popup-footer popup-2-footer">
+          <button class="popup-btn-abbrechen" id="popup2-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup2-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-3" class="half-popup" aria-label="Popup 3" data-title="POPUP 06 - Milch Frage">
+        <div class="popup-3-body">
+          <h2 class="popup-title">Möchten Sie Milch?</h2>
+          <div class="popup-3-options">
+            <button class="popup-option-btn" data-popup3-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Nein</span>
+            </button>
+            <button class="popup-option-btn" data-popup3-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Heisse</span>
+            </button>
+            <button class="popup-option-btn" data-popup3-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Kalte</span>
+            </button>
+            <button class="popup-option-btn" data-popup3-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Rahm</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-2-footer">
+          <button class="popup-btn-abbrechen" id="popup3-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup3-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-4" class="half-popup" aria-label="Popup 4" data-title="POPUP 07 - Milch Auswahl">
+        <div class="popup-3-body popup-4-body">
+          <h2 class="popup-title">Milch</h2>
+          <p class="popup-intro">Wählen Sie Ihre Milch</p>
+          <div class="popup-4-options">
+            <button class="popup-option-btn" data-popup4-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Normale Milch</span>
+            </button>
+            <button class="popup-option-btn" data-popup4-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Laktosefreie Milch</span>
+            </button>
+            <button class="popup-option-btn" data-popup4-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Magermilch</span>
+            </button>
+            <button class="popup-option-btn" data-popup4-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Mandelmilch</span>
+            </button>
+            <button class="popup-option-btn" data-popup4-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Hafermilch</span>
+            </button>
+            <button class="popup-option-btn" data-popup4-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Sojamilch</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-2-footer">
+          <button class="popup-btn-abbrechen" id="popup4-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup4-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-5" class="half-popup" aria-label="Popup 5" data-title="POPUP 08 - Zusammenfassung">
+        <h2 class="popup-title">Zusammenfassung</h2>
+        <p class="popup-5-intro">Kontinentales Frühstück</p>
+        <div class="popup-summary-list" id="popup5-summary-list"></div>
+        <div class="popup-footer popup-2-footer">
+          <div class="popup-footer-left">
+            <button class="popup-btn-abbrechen" id="popup5-zuruck">ZURÜCK</button>
+            <button class="popup-btn-abbrechen" id="popup5-abbrechen">ABBRECHEN</button>
+          </div>
+          <button class="popup-btn-weiter enabled" id="popup5-weiter">OK</button>
+        </div>
+      </div>
+      <div id="half-popup-6" class="half-popup" aria-label="Popup 6" data-title="POPUP 09 - Tee Auswahl">
+        <div class="popup-6-body">
+          <h2 class="popup-title">Tee Auswahl</h2>
+          <p class="popup-intro">Bitte wählen Sie Ihren Tee</p>
+          <div class="popup-6-options">
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Assam Halamari</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Earl Grey</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Indian Chai</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Long Jing</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Sencha Yamato</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Phoenix</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">White Needle</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Berner Rosen</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Camomilla</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Edelweiss</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Ginger Lemon</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Menthe du Maroc</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Rooibos Bourbon</span>
+            </button>
+            <button class="popup-option-btn" data-popup6-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Verveine</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-6-footer">
+          <button class="popup-btn-abbrechen" id="popup6-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup6-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-7" class="half-popup" aria-label="Popup 7" data-title="POPUP 10 - Zusatzoptionen">
+        <div class="popup-7-body">
+          <h2 class="popup-title">Zusatzoptionen</h2>
+          <p class="popup-intro">Wählen Sie optional zusätzliche Beilagen.</p>
+          <div class="popup-7-options">
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Grüner Smoothie</span>
+              <span class="popup-option-price">CHF 26</span>
+            </button>
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Ingwer &amp; Zitronen Shot</span>
+              <span class="popup-option-price">CHF 9</span>
+            </button>
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Frischer Apfelsaft</span>
+              <span class="popup-option-price">CHF 14</span>
+            </button>
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Extra Croissant</span>
+              <span class="popup-option-price">CHF 4</span>
+            </button>
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Pain au Chocolat</span>
+              <span class="popup-option-price">CHF 4</span>
+            </button>
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Birchermüesli</span>
+              <span class="popup-option-price">CHF 13</span>
+            </button>
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Speck</span>
+              <span class="popup-option-price">CHF 11</span>
+            </button>
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Räucherlachs</span>
+              <span class="popup-option-price">CHF 29</span>
+            </button>
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Käseteller</span>
+              <span class="popup-option-price">CHF 22</span>
+            </button>
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Joghurt Natur</span>
+              <span class="popup-option-price">CHF 6</span>
+            </button>
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Fruchtsalat</span>
+              <span class="popup-option-price">CHF 16</span>
+            </button>
+            <button class="popup-option-btn" data-popup7-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Gemischte Beeren</span>
+              <span class="popup-option-price">CHF 27</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-7-footer">
+          <button class="popup-btn-abbrechen" id="popup7-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter enabled" id="popup7-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-11" class="half-popup" aria-label="Popup 11" data-title="POPUP 10A - Cerealien">
+        <div class="popup-7-body">
+          <h2 class="popup-title">Cerealien</h2>
+          <p class="popup-intro">Bitte wählen Sie ihre gewünschten Cerealien.</p>
+          <div class="popup-7-options">
+            <button class="popup-option-btn" data-popup11-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">All Bran</span>
+            </button>
+            <button class="popup-option-btn" data-popup11-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Chocos</span>
+            </button>
+            <button class="popup-option-btn" data-popup11-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Corn Flakes</span>
+            </button>
+            <button class="popup-option-btn" data-popup11-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Frosties</span>
+            </button>
+            <button class="popup-option-btn" data-popup11-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Crunchy Muesli</span>
+            </button>
+            <button class="popup-option-btn" data-popup11-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Glutenfreier Haferbrei</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-7-footer">
+          <button class="popup-btn-abbrechen" id="popup11-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup11-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-12" class="half-popup" aria-label="Popup 12" data-title="POPUP 10B - Cerealien Milchtemperatur">
+        <div class="popup-9-body">
+          <h2 class="popup-title">Wie möchten Sie ihre Milch:</h2>
+          <div class="popup-9-options">
+            <button class="popup-option-btn" data-popup12-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Heisse</span>
+            </button>
+            <button class="popup-option-btn" data-popup12-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Kalte</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-9-footer">
+          <button class="popup-btn-abbrechen" id="popup12-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup12-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-13" class="half-popup" aria-label="Popup 13" data-title="POPUP 10C - Cerealien Milchtyp">
+        <div class="popup-3-body popup-4-body">
+          <h2 class="popup-title">Milch</h2>
+          <p class="popup-intro">Wählen Sie Ihre Milch</p>
+          <div class="popup-4-options">
+            <button class="popup-option-btn" data-popup13-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Normale Milch</span>
+            </button>
+            <button class="popup-option-btn" data-popup13-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Laktosefreie Milch</span>
+            </button>
+            <button class="popup-option-btn" data-popup13-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Magermilch</span>
+            </button>
+            <button class="popup-option-btn" data-popup13-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Mandelmilch</span>
+            </button>
+            <button class="popup-option-btn" data-popup13-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Hafermilch</span>
+            </button>
+            <button class="popup-option-btn" data-popup13-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Sojamilch</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-2-footer">
+          <button class="popup-btn-abbrechen" id="popup13-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup13-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-14" class="half-popup" aria-label="Popup 14" data-title="POPUP 10D - Eierspeise">
+        <div class="popup-8-body">
+          <h2 class="popup-title">Eierspeise</h2>
+          <p class="popup-intro">Bitte wählen Sie ihre gewünschte Eierspeise.</p>
+          <div class="popup-8-options">
+            <button class="popup-option-btn" data-popup14-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">1 Gekochtes Ei</span>
+            </button>
+            <button class="popup-option-btn" data-popup14-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">2 Gekochte Eier</span>
+            </button>
+            <button class="popup-option-btn" data-popup14-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Rührei</span>
+            </button>
+            <button class="popup-option-btn" data-popup14-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">2 Spiegeleier</span>
+            </button>
+            <button class="popup-option-btn" data-popup14-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Omelette</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-8-footer">
+          <button class="popup-btn-abbrechen" id="popup14-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup14-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-15" class="half-popup" aria-label="Popup 15" data-title="POPUP 10E - Kochzeit">
+        <div class="popup-15-body">
+          <h2 class="popup-title">Kochzeit</h2>
+          <p class="popup-intro">Bitte wählen Sie die gewünschte Kochzeit.</p>
+          <div class="popup-15-options">
+            <button class="popup-option-btn" data-popup15-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">3 Minuten</span>
+            </button>
+            <button class="popup-option-btn" data-popup15-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">4 Minuten</span>
+            </button>
+            <button class="popup-option-btn" data-popup15-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">5 Minuten</span>
+            </button>
+            <button class="popup-option-btn" data-popup15-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">6 Minuten</span>
+            </button>
+            <button class="popup-option-btn" data-popup15-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">7 Minuten</span>
+            </button>
+            <button class="popup-option-btn" data-popup15-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">8 Minuten</span>
+            </button>
+            <button class="popup-option-btn" data-popup15-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">9 Minuten</span>
+            </button>
+            <button class="popup-option-btn" data-popup15-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">10 Minuten</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-15-footer">
+          <button class="popup-btn-abbrechen" id="popup15-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup15-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-16" class="half-popup" aria-label="Popup 16" data-title="POPUP 10F - Zubereitungsart">
+        <div class="popup-8-body">
+          <h2 class="popup-title">Zubereitungsart</h2>
+          <p class="popup-intro">Bitte wählen Sie die gewünschte Zubereitungsart.</p>
+          <div class="popup-8-options">
+            <button class="popup-option-btn" data-popup16-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Soft</span>
+            </button>
+            <button class="popup-option-btn" data-popup16-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Medium</span>
+            </button>
+            <button class="popup-option-btn" data-popup16-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Well Done</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-8-footer">
+          <button class="popup-btn-abbrechen" id="popup16-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup16-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-17" class="half-popup" aria-label="Popup 17" data-title="POPUP 10G - Spiegeleier Zubereitungsart">
+        <div class="popup-8-body">
+          <h2 class="popup-title">Zubereitungsart</h2>
+          <p class="popup-intro">Bitte wählen Sie die gewünschte Zubereitungsart.</p>
+          <div class="popup-8-options">
+            <button class="popup-option-btn" data-popup17-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Sunny Side Up</span>
+            </button>
+            <button class="popup-option-btn" data-popup17-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Over Easy</span>
+            </button>
+            <button class="popup-option-btn" data-popup17-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Sunny Side Down</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-8-footer">
+          <button class="popup-btn-abbrechen" id="popup17-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup17-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-18" class="half-popup" aria-label="Popup 18" data-title="POPUP 12 - Weitere Bestandteile">
+        <div class="popup-7-body">
+          <h2 class="popup-title">Weitere Bestandteile</h2>
+          <p class="popup-intro">Wählen Sie weitere Bestandteile hinzu, wenn Sie möchten.</p>
+          <div class="popup-7-options">
+            <button class="popup-option-btn" data-popup18-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Würstchen</span>
+            </button>
+            <button class="popup-option-btn" data-popup18-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Speck</span>
+            </button>
+            <button class="popup-option-btn" data-popup18-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Pilze</span>
+            </button>
+            <button class="popup-option-btn" data-popup18-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Tomaten</span>
+            </button>
+            <button class="popup-option-btn" data-popup18-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Schinken</span>
+            </button>
+            <button class="popup-option-btn" data-popup18-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Käse</span>
+            </button>
+            <button class="popup-option-btn" data-popup18-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Kräuter</span>
+            </button>
+            <button class="popup-option-btn" data-popup18-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Zwiebel</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-7-footer">
+          <button class="popup-btn-abbrechen" id="popup18-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter enabled" id="popup18-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-8" class="half-popup" aria-label="Popup 8" data-title="POPUP 11 - Schokolade Auswahl">
+        <div class="popup-8-body">
+          <h2 class="popup-title">Schokolade Auswahl</h2>
+          <p class="popup-intro">Bitte wählen Sie Ihre Schokolade</p>
+          <div class="popup-8-options">
+            <button class="popup-option-btn" data-popup8-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">1844 Schokolade</span>
+            </button>
+            <button class="popup-option-btn" data-popup8-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Caotina</span>
+            </button>
+            <button class="popup-option-btn" data-popup8-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Ovomaltine</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-8-footer">
+          <button class="popup-btn-abbrechen" id="popup8-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup8-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-9" class="half-popup" aria-label="Popup 9" data-title="POPUP 12 - Schokolade Temperatur">
+        <div class="popup-9-body">
+          <h2 class="popup-title">Wie möchten Sie Ihre Schokolade?</h2>
+          <div class="popup-9-options">
+            <button class="popup-option-btn" data-popup9-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Heiss</span>
+            </button>
+            <button class="popup-option-btn" data-popup9-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Kalt</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-9-footer">
+          <button class="popup-btn-abbrechen" id="popup9-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="popup9-weiter">WEITER</button>
+        </div>
+      </div>
+      <div id="half-popup-10" class="half-popup" aria-label="Popup 10" data-title="POPUP 13 - Zusätze Auswahl">
+        <div class="popup-10-body">
+          <h2 class="popup-title">Zusätze Auswahl</h2>
+          <p class="popup-intro">Bitte wählen Sie Ihre gewünschten Zusätze</p>
+          <div class="popup-10-options">
+            <button class="popup-option-btn" data-popup10-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Milch</span>
+            </button>
+            <button class="popup-option-btn" data-popup10-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Honig</span>
+            </button>
+            <button class="popup-option-btn" data-popup10-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Zitronensaft</span>
+            </button>
+            <button class="popup-option-btn" data-popup10-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Zitronenscheiben</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-10-footer">
+          <button class="popup-btn-abbrechen" id="popup10-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter enabled" id="popup10-weiter">WEITER</button>
+        </div>
+      </div>
+
+      <!-- HEISSE GETRÄNKE - TEE FLOW (isoliert) -->
+      <div id="hg-tee-1" class="half-popup">
+        <div class="popup-6-body">
+          <h2 class="popup-title">Tee Auswahl</h2>
+          <p class="popup-intro">Bitte wählen Sie Ihren Tee</p>
+          <div class="popup-6-options">
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Assam Halamari</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Earl Grey</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Indian Chai</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Long Jing</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Sencha Yamato</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Phoenix</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">White Needle</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Berner Rosen</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Camomilla</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Edelweiss</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Ginger Lemon</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Menthe du Maroc</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Rooibos Bourbon</span>
+            </button>
+            <button class="popup-option-btn" data-hgt-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Verveine</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-6-footer">
+          <button class="popup-btn-abbrechen" id="hgt-1-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="hgt-1-weiter">WEITER</button>
+        </div>
+      </div>
+
+      <div id="hg-tee-2" class="half-popup">
+        <div class="popup-10-body">
+          <h2 class="popup-title">Zusätze Auswahl</h2>
+          <p class="popup-intro">Bitte wählen Sie Ihre gewünschten Zusätze</p>
+          <div class="popup-10-options">
+            <button class="popup-option-btn" data-hgt2-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Milch</span>
+            </button>
+            <button class="popup-option-btn" data-hgt2-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Honig</span>
+            </button>
+            <button class="popup-option-btn" data-hgt2-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Zitronensaft</span>
+            </button>
+            <button class="popup-option-btn" data-hgt2-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Zitronenscheiben</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-10-footer">
+          <button class="popup-btn-abbrechen" id="hgt-2-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter enabled" id="hgt-2-weiter">WEITER</button>
+        </div>
+      </div>
+
+      <div id="hg-tee-3" class="half-popup">
+        <div class="popup-3-body">
+          <h2 class="popup-title">Möchten Sie Milch?</h2>
+          <div class="popup-3-options">
+            <button class="popup-option-btn" data-hgt3-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Nein</span>
+            </button>
+            <button class="popup-option-btn" data-hgt3-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Heiße</span>
+            </button>
+            <button class="popup-option-btn" data-hgt3-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Kalte</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-2-footer">
+          <button class="popup-btn-abbrechen" id="hgt-3-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="hgt-3-weiter">WEITER</button>
+        </div>
+      </div>
+
+      <div id="hg-tee-4" class="half-popup">
+        <div class="popup-3-body popup-4-body">
+          <h2 class="popup-title">Milch</h2>
+          <p class="popup-intro">Wählen Sie Ihre Milch</p>
+          <div class="popup-4-options">
+            <button class="popup-option-btn" data-hgt4-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Normale Milch</span>
+            </button>
+            <button class="popup-option-btn" data-hgt4-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Laktosefreie Milch</span>
+            </button>
+            <button class="popup-option-btn" data-hgt4-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Magermilch</span>
+            </button>
+            <button class="popup-option-btn" data-hgt4-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Mandelmilch</span>
+            </button>
+            <button class="popup-option-btn" data-hgt4-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Hafermilch</span>
+            </button>
+            <button class="popup-option-btn" data-hgt4-option>
+              <span class="popup-checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="popup-option-label">Sojamilch</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-2-footer">
+          <button class="popup-btn-abbrechen" id="hgt-4-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="hgt-4-weiter">WEITER</button>
+        </div>
+      </div>
+
+      <div id="hg-tee-5" class="half-popup">
+        <h2 class="popup-title">Zusammenfassung</h2>
+        <div class="popup-summary-list" id="hgt-summary-list"></div>
+        <div class="popup-footer popup-2-footer">
+          <button class="popup-btn-abbrechen" id="hgt-5-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter enabled" id="hgt-5-weiter">ZUM WARENKORB</button>
+        </div>
+      </div>
+
+      <!-- HEISSE GETRÄNKE - KAFFEE FLOW (isoliert) -->
+      <div id="hg-kaffee-1" class="half-popup">
+        <div class="popup-2-body">
+          <h2 class="popup-title">Kaffee Auswahl</h2>
+          <p class="popup-intro">Bitte wählen Sie Ihren Kaffee</p>
+          <div class="popup-2-options">
+            <button class="popup-option-btn" data-hgk-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Espresso</span>
+            </button>
+            <button class="popup-option-btn" data-hgk-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Doppelter Espresso</span>
+            </button>
+            <button class="popup-option-btn" data-hgk-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Americano</span>
+            </button>
+            <button class="popup-option-btn" data-hgk-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Kaffee Portion</span>
+            </button>
+            <button class="popup-option-btn" data-hgk-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Espresso Macchiato</span>
+            </button>
+            <button class="popup-option-btn" data-hgk-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Cappuccino</span>
+            </button>
+            <button class="popup-option-btn" data-hgk-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Latte Macchiato</span>
+            </button>
+          </div>
+          <div class="popup-2-decaf">
+            <span class="popup-2-decaf-title">ENTKOFFEINIERT</span>
+            <div class="popup-2-decaf-row">
+              <label class="popup-switch" for="hgk-decaf-toggle">
+                <input type="checkbox" id="hgk-decaf-toggle">
+                <span class="popup-switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="popup-footer popup-2-footer">
+          <button class="popup-btn-abbrechen" id="hgk-1-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="hgk-1-weiter">WEITER</button>
+        </div>
+      </div>
+
+      <div id="hg-kaffee-2" class="half-popup">
+        <div class="popup-3-body">
+          <h2 class="popup-title">Möchten Sie Milch?</h2>
+          <div class="popup-3-options">
+            <button class="popup-option-btn" data-hgk2-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Nein</span>
+            </button>
+            <button class="popup-option-btn" data-hgk2-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Heiße</span>
+            </button>
+            <button class="popup-option-btn" data-hgk2-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Kalte</span>
+            </button>
+            <button class="popup-option-btn" data-hgk2-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Rahm</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-2-footer">
+          <button class="popup-btn-abbrechen" id="hgk-2-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="hgk-2-weiter">WEITER</button>
+        </div>
+      </div>
+
+      <div id="hg-kaffee-3" class="half-popup">
+        <div class="popup-3-body popup-4-body">
+          <h2 class="popup-title">Milch</h2>
+          <p class="popup-intro">Wählen Sie Ihre Milch</p>
+          <div class="popup-4-options">
+            <button class="popup-option-btn" data-hgk3-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Normale Milch</span>
+            </button>
+            <button class="popup-option-btn" data-hgk3-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Laktosefreie Milch</span>
+            </button>
+            <button class="popup-option-btn" data-hgk3-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Magermilch</span>
+            </button>
+            <button class="popup-option-btn" data-hgk3-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Mandelmilch</span>
+            </button>
+            <button class="popup-option-btn" data-hgk3-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Hafermilch</span>
+            </button>
+            <button class="popup-option-btn" data-hgk3-option>
+              <span class="popup-checkbox">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5L5.5 9.5L13 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="popup-option-label">Sojamilch</span>
+            </button>
+          </div>
+        </div>
+        <div class="popup-footer popup-2-footer">
+          <button class="popup-btn-abbrechen" id="hgk-3-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter" id="hgk-3-weiter">WEITER</button>
+        </div>
+      </div>
+
+      <div id="hg-kaffee-4" class="half-popup" aria-label="Zusammenfassung">
+        <h2 class="popup-title">Zusammenfassung</h2>
+        <div class="popup-summary-list" id="hgk-summary-list"></div>
+        <div class="popup-footer popup-2-footer">
+          <button class="popup-btn-abbrechen" id="hgk-4-zuruck">ZURÜCK</button>
+          <button class="popup-btn-weiter enabled" id="hgk-4-weiter">ZUM WARENKORB</button>
+        </div>
+      </div>
+
+    </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

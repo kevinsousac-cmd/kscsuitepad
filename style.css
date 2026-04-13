@@ -1,0 +1,3453 @@
+﻿    :root {
+      --bg: #d1d5db;
+      --tablet: #0a0a0a;
+      --screen: #ffffff;
+      --tablet-width: 1272px;
+      --tablet-height: 798px;
+      --tablet-radius: 30px;
+      --tablet-padding: 30px;
+      --screen-radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #tablet {
+      width: var(--tablet-width);
+      height: var(--tablet-height);
+      background: var(--tablet);
+      border-radius: var(--tablet-radius);
+      padding: var(--tablet-padding);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    #screen {
+      width: 100%;
+      height: 100%;
+      background: var(--screen);
+      border-radius: var(--screen-radius);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #slide-container {
+      width: 50%;
+      height: 50%;
+      background: #000;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      color: #fff;
+      z-index: 2;
+      position: relative;
+    }
+
+    .title-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: inherit;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #slide-breakfast {
+      background: #1f2937;
+    }
+
+    #slide-speisekarte {
+      background: #111827;
+    }
+
+    #slide-nachtkarte {
+      background: #0f172a;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.8);
+      color: #000;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 150ms ease;
+      z-index: 9999;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    .arrow {
+      display: none;
+    }
+
+    .screen-top-left-arrow {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255,255,255,0.95);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10005;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+      cursor: pointer;
+    }
+
+    /* Quando o botão estiver dentro de uma página, posicionar no canto superior esquerdo da área branca (após sidebar) */
+    .page .screen-top-left-arrow {
+      top: 84px; /* abaixo da internal-top-bar (72px) + 12px */
+      left: calc(100% / 4.5 + 12px); /* alinhar após a sidebar */
+      position: absolute;
+    }
+
+    .nav-zone {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      z-index: 9998;
+      cursor: pointer;
+      background: rgba(255,255,255,0);
+    }
+
+    .nav-zone-left {
+      left: 0;
+      width: 20%;
+    }
+
+    .nav-zone-right {
+      right: 0;
+      width: 20%;
+    }
+
+    #time-info {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: #cccccc;
+      font-size: 14px;
+      z-index: 9999;
+      pointer-events: none;
+      white-space: pre-line;
+    }
+
+    #page-breakfast,
+    #page-speisekarte,
+    #page-nachtkarte,
+    #page-order-confirm,
+    #page-order-next,
+    #page-order-send {
+      display: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border-radius: var(--screen-radius);
+      z-index: 7;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .internal-top-bar {
+      width: 100%;
+      height: 72px;
+      background: #77b7de;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .internal-top-logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .breakfast-layout,
+    .speisekarte-layout,
+    .nachtkarte-layout {
+      display: flex;
+      width: 100%;
+      height: calc(100% - 72px);
+    }
+
+    .breakfast-sidebar,
+    .speisekarte-sidebar,
+    .nachtkarte-sidebar {
+      width: calc(100% / 4.5);
+      height: 100%;
+      background: #77b7de;
+      color: #0b1b2b;
+      padding: 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;      position: relative;    }
+
+    .sidebar-title {
+      font-size: 1.4rem;
+      margin: 0 0 30px 0;
+      line-height: 1.4;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex: 1;
+    }
+
+    .sidebar-item {
+      background: rgba(247, 243, 233, 0.1);
+      border: 1px solid rgba(247, 243, 233, 0.2);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .sidebar-item:hover {
+      background: rgba(247, 243, 233, 0.2);
+    }
+
+    .breakfast-sidebar-menu {
+      width: calc(100% + 40px);
+      margin-left: -20px;
+      margin-right: -20px;
+      margin-top: 0;
+    }
+
+    .speisekarte-sidebar-menu {
+      width: calc(100% + 40px);
+      margin-left: -20px;
+      margin-right: -20px;
+      margin-top: 0;
+    }
+
+    .breakfast-sidebar-footer {
+      width: calc(100% + 40px);
+      margin-left: -20px;
+      margin-right: -20px;
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    #breakfast-menu-info {
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .breakfast-menu-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: #0b1b2b;
+      padding: 10px 32px;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    .speisekarte-menu-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: #0b1b2b;
+      padding: 10px 32px;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    .breakfast-menu-item.active {
+      background: #659fc4;
+      color: #ffffff;
+    }
+
+    .speisekarte-menu-item.active {
+      background: #659fc4;
+      color: #ffffff;
+    }
+
+    .speisekarte-selection-content {
+      display: none;
+      margin: 12px 12px 0 12px;
+      color: #0b1b2b;
+      text-align: left;
+    }
+
+    .speisekarte-selection-content.active {
+      display: block;
+    }
+
+    .breakfast-empty-content {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .breakfast-selection-content {
+      display: none;
+      margin: 12px 12px 0 12px;
+      color: #0b1b2b;
+      text-align: left;
+    }
+
+    /* Quando o conteúdo À LA CARTE estiver ativo, ocupar toda a área disponível */
+    #breakfast-alacarte-content {
+      display: none; /* controlado por .active */
+      height: 100%;
+      padding: 18px 20px;
+      box-sizing: border-box;
+    }
+
+    .breakfast-selection-content.active {
+      display: block;
+    }
+
+    .breakfast-selection-intro {
+      margin-top: 12px;
+    }
+
+    .breakfast-selection-bullets {
+      margin: 12px 0 0 0;
+      padding-left: 22px;
+    }
+
+    .breakfast-selection-bullets li {
+      margin-bottom: 8px;
+    }
+
+    .breakfast-selection-image {
+      display: block;
+      width: 50%;
+      height: auto;
+      margin-top: 0;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    /* Layout para FRÜHSTÜCK À LA CARTE: grid 3x3 */
+    .alacarte-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding: 12px 6px 24px 6px;
+      align-items: stretch;
+      height: 100%;
+    }
+
+    .alacarte-card {
+      background: #f7fbff;
+      border: 1px solid #e1eef8;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      padding: 10px 10px 4px 10px;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 16px;
+      color: #0b1b2b;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+      line-height: 1.1;
+      z-index: 0;
+      gap: 2px;
+    }
+
+    .alacarte-card::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 40px;
+      border-radius: 8px;
+      background: #e8f3ff;
+      border: 1px dashed #c8e0f5;
+    }
+
+    .alacarte-card[data-target="alacarte-heisse-getraenke"]::before {
+      background-image: url("heissegetranke.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .alacarte-card[data-target="alacarte-safte-smoothies"]::before {
+      background-image: url("safte&smoothies.jpeg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .alacarte-card[data-target="alacarte-brotauswahl"]::before {
+      background-image: url("brotauswahl.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .alacarte-card[data-target="alacarte-cerealien"]::before {
+      background-image: url("cerealien.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .alacarte-card[data-target="alacarte-warme-speisen"]::before {
+      background-image: url("Warmespeisen.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .alacarte-card[data-target="alacarte-eierspeisen"]::before {
+      background-image: url("eierspeisen.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .alacarte-card[data-target="alacarte-aufschnitt-wurste"]::before {
+      background-image: url("aufschnitt&wurste.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .alacarte-card[data-target="alacarte-kase-milchprodukte"]::before {
+      background-image: url("kase&milchprodukte.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .alacarte-card[data-target="alacarte-fruchte"]::before {
+      background-image: url("fruchte.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .alacarte-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .alacarte-card-label {
+      width: 100%;
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.1;
+      margin: 0;
+      padding: 0;
+      margin-top: auto;
+    }
+
+    .alacarte-detail {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      padding: 24px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      display: none;
+      z-index: 2;
+    }
+
+    .alacarte-detail .screen-top-left-arrow {
+      position: absolute !important;
+      top: 20px !important;
+      left: 20px !important;
+      background: #77b7de !important;
+      box-shadow: none !important;
+    }
+
+.detail-option-grid {
+  position: absolute;
+  top: 84px;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-content: flex-start;
+  justify-content: space-between;
+}
+
+#alacarte-brotauswahl .detail-option-grid {
+  bottom: 8px;
+  overflow-y: auto;
+  padding-bottom: 40px;
+}
+
+#alacarte-aufschnitt-wurste .detail-option-grid {
+  bottom: 8px;
+  overflow-y: auto;
+  padding-bottom: 40px;
+}
+
+#alacarte-kase-milchprodukte .detail-option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  justify-content: initial;
+  align-content: flex-start;
+}
+
+#alacarte-kase-milchprodukte .detail-option-btn {
+  width: 100%;
+}
+
+#breakfast-alacarte-content.cart-open .alacarte-grid {
+  padding-bottom: 72px;
+}
+
+#breakfast-alacarte-content.cart-open #alacarte-brotauswahl .detail-option-grid {
+  bottom: 0;
+  padding-bottom: 72px;
+}
+
+#breakfast-alacarte-content.cart-open #alacarte-aufschnitt-wurste .detail-option-grid {
+  bottom: 0;
+  padding-bottom: 72px;
+}
+
+.detail-option-btn {
+  background: #f7fbff;
+  border: 1px solid #e1eef8;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  font-family: Aptos, "Segoe UI", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #0b1b2b;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+  width: calc(33.333% - 11px);  /* 1/3 da largura menos o espaço do gap */
+  height: 200px; /* aproximadamente 5cm */
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 10px 5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.detail-option-btn::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 40px;
+  background-color: #e8f3ff;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-image: var(--btn-image, none);
+}
+
+.detail-option-btn:hover::before {
+  background-color: #d8edf8;
+}
+
+.detail-option-btn.selected::before {
+  background-color: #cce3f5;
+}
+
+.detail-option-btn .btn-text {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 5px 0;
+  line-height: 1.2;
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+.detail-option-btn:hover {
+  background: #e8f3ff;
+  border-color: #c8e0f5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.detail-option-btn:active {
+  background: #d8edf8;
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.shot-inline-option {
+  justify-content: flex-start;
+  align-items: center;
+  padding: 10px 10px 4px 10px;
+  gap: 2px;
+}
+
+.shot-inline-option::before {
+  display: none;
+}
+
+.frische-inline-option {
+  justify-content: flex-start;
+  align-items: center;
+  padding: 10px 10px 4px 10px;
+  gap: 2px;
+}
+
+.frische-inline-option::before {
+  display: none;
+}
+
+.frische-image-slot,
+.smoothies-image-slot,
+.shot-image-slot,
+.alacarte-generic-image-slot {
+  width: 100%;
+  min-height: 142px;
+  border-radius: 8px;
+  background: #e8f3ff;
+  border: 1px dashed #c8e0f5;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.frische-image-slot {
+  background-image: url("frischeobstsaft.jpg");
+}
+
+.heisse-kaffee-image-slot {
+  background-image: url("kaffee.jpg");
+}
+
+.heisse-tee-image-slot {
+  background-image: url("Tee.jpg");
+}
+
+.heisse-schokolade-image-slot {
+  background-image: url("heisseschokolade.jpg");
+}
+
+.heisse-milch-image-slot {
+  background-image: url("milch.jpg");
+}
+
+.smoothies-image-slot {
+  background-image: url("smoothies.jpg");
+}
+
+.shot-image-slot {
+  background-image: url("ingwer&zitronenshot.jpg");
+}
+
+#alacarte-brotauswahl-broetchen .alacarte-generic-image-slot {
+  background-image: url("brotchen.jpg");
+}
+
+#alacarte-brotauswahl-croissant .alacarte-generic-image-slot {
+  background-image: url("croissant.jpg");
+}
+
+#alacarte-brotauswahl-muffin-blaubeeren .alacarte-generic-image-slot {
+  background-image: url("muffinmitblaubeeren.jpg");
+}
+
+#alacarte-brotauswahl-muffin-schokolade .alacarte-generic-image-slot {
+  background-image: url("muffinmitschokolade.jpg");
+}
+
+#alacarte-brotauswahl-daenischer-plunder .alacarte-generic-image-slot {
+  background-image: url("danischerplunder.jpg");
+}
+
+#alacarte-brotauswahl-pain-au-chocolat .alacarte-generic-image-slot {
+  background-image: url("painauchocolat.jpg");
+}
+
+#alacarte-brotauswahl-toast-butter .alacarte-generic-image-slot {
+  background-image: url("toast mit butter.jpg");
+}
+
+#alacarte-brotauswahl-marmelade .alacarte-generic-image-slot {
+  background-image: url("marmeladenauswahl(3sorten).jpg");
+}
+
+#alacarte-brotauswahl-butter .alacarte-generic-image-slot {
+  background-image: url("butter.jpg");
+}
+
+#alacarte-cerealien-glutenfreier-haferbrei .alacarte-generic-image-slot {
+  background-image: url("haferbrei.jpg");
+}
+
+#alacarte-cerealien-cerealien .alacarte-generic-image-slot {
+  background-image: url("cerealien1.jpg");
+}
+
+#alacarte-cerealien-power-bowl .alacarte-generic-image-slot {
+  background-image: url("powerbowl.jpg");
+}
+
+#alacarte-cerealien-hausgemachtes-birchermuesli .alacarte-generic-image-slot {
+  background-image: url("hausgemachtesbirchermuesli.jpg");
+}
+
+#alacarte-warme-speisen-french-toast .alacarte-generic-image-slot {
+  background-image: url("frenchtoast.jpg");
+}
+
+#alacarte-warme-speisen-pfannkuchen .alacarte-generic-image-slot {
+  background-image: url("pfannkuchen.jpg");
+}
+
+#alacarte-warme-speisen-waffeln .alacarte-generic-image-slot {
+  background-image: url("waffeln.png");
+}
+
+#alacarte-eierspeisen-gekochte-eier .alacarte-generic-image-slot {
+  background-image: url("gekochteeier.jpg");
+}
+
+#alacarte-eierspeisen-omelette .alacarte-generic-image-slot {
+  background-image: url("omelette.jpg");
+}
+
+#alacarte-eierspeisen-ruehrei .alacarte-generic-image-slot {
+  background-image: url("ruhrei.jpg");
+}
+
+#alacarte-eierspeisen-egg-benedict .alacarte-generic-image-slot {
+  background-image: url("eggbenedict.jpg");
+}
+
+#alacarte-eierspeisen-spiegelei .alacarte-generic-image-slot {
+  background-image: url("spiegelei.jpg");
+}
+
+#alacarte-eierspeisen-pochierte-eier .alacarte-generic-image-slot {
+  background-image: url("pochierteeier.jpg");
+}
+
+#alacarte-aufschnitt-wurste-wuerstchen .alacarte-generic-image-slot {
+  background-image: url("wurtchen.jpg");
+}
+
+#alacarte-aufschnitt-wurste-schinken .alacarte-generic-image-slot {
+  background-image: url("schinken.jpg");
+}
+
+#alacarte-aufschnitt-wurste-speck .alacarte-generic-image-slot {
+  background-image: url("speck.jpg");
+}
+
+#alacarte-aufschnitt-wurste-raucherschinken .alacarte-generic-image-slot {
+  background-image: url("raucherschinken.jpg");
+}
+
+#alacarte-aufschnitt-wurste-serrano-schinken .alacarte-generic-image-slot {
+  background-image: url("serranoschinken.jpg");
+}
+
+#alacarte-aufschnitt-wurste-buendnerfleisch .alacarte-generic-image-slot {
+  background-image: url("bundnerfelisch.jpg");
+}
+
+#alacarte-aufschnitt-wurste-raeucherlachs .alacarte-generic-image-slot {
+  background-image: url("raucherlachs.jpg");
+}
+
+#alacarte-kase-milchprodukte-kaeseteller .alacarte-generic-image-slot {
+  background-image: url("kaseteller.webp");
+}
+
+#alacarte-kase-milchprodukte-huettenkaese .alacarte-generic-image-slot {
+  background-image: url("huuttenkase.jpg");
+}
+
+#alacarte-kase-milchprodukte-philadelphia-kaese .alacarte-generic-image-slot {
+  background-image: url("philadelphiakase.jpg");
+}
+
+#alacarte-kase-milchprodukte-magerquark .alacarte-generic-image-slot {
+  background-image: url("magerquark.jpg");
+}
+
+#alacarte-kase-milchprodukte-joghurt .alacarte-generic-image-slot {
+  background-image: url("joghurt.jpg");
+}
+
+#alacarte-fruechte-fruchtsalat .alacarte-generic-image-slot {
+  background-image: url("fruchtssalat.jpg");
+}
+
+#alacarte-fruechte-exotischer-fruechteteller .alacarte-generic-image-slot {
+  background-image: url("exotischerfruchteteller.jpg");
+}
+
+#alacarte-fruechte-gemischte-beeren .alacarte-generic-image-slot {
+  background-image: url("gemischtebeeren.jpg");
+}
+
+#alacarte-fruechte-frische-fruechteauswahl .alacarte-generic-image-slot {
+  background-image: url("frischefruchteauswahl.jpg");
+}
+
+.frische-inline-bottom {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+}
+
+.frische-inline-bottom .btn-text {
+  margin: 0;
+  padding: 0;
+  line-height: 1.05;
+}
+
+.shot-inline-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+}
+
+.shot-inline-content .btn-text {
+  padding: 0;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.shot-inline-price-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.shot-inline-price {
+  font-family: Aptos, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #0b1b2b;
+}
+
+.shot-inline-add-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: none;
+  background: #4a84e8;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.smoothies-inline-option {
+  justify-content: flex-start;
+  align-items: center;
+  padding: 10px 10px 4px 10px;
+  gap: 2px;
+}
+
+.smoothies-inline-option::before {
+  display: none;
+}
+
+.smoothies-inline-bottom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+}
+
+.smoothies-inline-bottom .btn-text {
+  padding: 0;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.smoothies-price-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.smoothies-inline-price {
+  font-family: Aptos, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #0b1b2b;
+}
+
+.smoothies-inline-add-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: none;
+  background: #4a84e8;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+    .alacarte-detail h2 {
+      position: absolute;
+      top: 20px;
+      left: 76px;
+      height: 44px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #0b1b2b;
+      line-height: 1;
+    }
+
+    .alacarte-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: transparent;
+      border: none;
+      color: #0b1b2b;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .alacarte-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .alacarte-grid { grid-template-columns: 1fr; }
+    }
+
+    .breakfast-image-action-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .breakfast-action-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .breakfast-price-tag {
+      margin: 0;
+      color: #0b1b2b;
+      text-align: center;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .breakfast-image-side-button {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      border: none;
+      background: #4a84e8;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 44px;
+      font-weight: 400;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .breakfast-order-summary-bar {
+      display: none;
+      position: sticky;
+      bottom: 0;
+      margin-left: -20px;
+      margin-right: -20px;
+      width: calc(100% + 40px);
+      height: 56px;
+      background: #f3f5f7;
+      border: 1px solid #e1e6eb;
+      border-radius: 0;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 18px;
+      z-index: 5;
+    }
+
+    .breakfast-order-summary-bar.open {
+      display: flex;
+    }
+
+    .breakfast-order-summary-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .breakfast-order-summary-total {
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: #0b1b2b;
+      white-space: nowrap;
+    }
+
+    .breakfast-order-summary-weiter {
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+      background: #77b7de;
+      border: 2px solid #77b7de;
+      border-radius: 8px;
+      padding: 10px 28px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.15s;
+    }
+
+    .breakfast-order-summary-weiter:hover {
+      background: #5a9ec8;
+      border-color: #5a9ec8;
+    }
+
+    .order-confirm-layout {
+      display: flex;
+      width: 100%;
+      height: calc(100% - 72px);
+      background: #ffffff;
+    }
+
+    .order-confirm-column {
+      width: 50%;
+      height: 100%;
+      padding: 28px 32px;
+      box-sizing: border-box;
+    }
+
+    .order-confirm-comment {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .order-confirm-comment-box {
+      flex: 1;
+      min-height: 0;
+      background: #eef1f4;
+      border: 1px solid #d5dce3;
+      border-radius: 10px;
+      padding: 16px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .order-confirm-comment-box:focus {
+      outline: none;
+    }
+
+    .order-confirm-comment-box.keyboard-open-target,
+    .order-next-comment-box.keyboard-open-target {
+      padding-bottom: 180px;
+    }
+
+    .order-confirm-comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-confirm-comment-item {
+      margin: 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: #2a3b4a;
+      line-height: 1.35;
+      white-space: pre-line;
+    }
+
+    .order-confirm-comment-footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .virtual-keyboard {
+      display: none;
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      background: #f3f5f7;
+      border: 1px solid #d0d7df;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 10px 24px rgba(11, 27, 43, 0.2);
+      z-index: 10010;
+    }
+
+    .virtual-keyboard-close {
+      position: absolute;
+      top: -16px;
+      right: 8px;
+      width: 34px;
+      height: 34px;
+      border: 2px solid #c1272d;
+      border-radius: 999px;
+      background: #e23a3a;
+      color: #ffffff;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .virtual-keyboard.open {
+      display: block;
+    }
+
+    .virtual-keyboard-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .virtual-keyboard-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .virtual-key {
+      flex: 1;
+      height: 42px;
+      border: 1px solid #c9d2dc;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0b1b2b;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .virtual-key.action {
+      flex: 1.4;
+      background: #77b7de;
+      border-color: #77b7de;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .virtual-key.shift-active {
+      background: #5a9ec8;
+      border-color: #5a9ec8;
+      color: #ffffff;
+    }
+
+    .virtual-key.space {
+      flex: 5;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .order-confirm-summary {
+      display: flex;
+      flex-direction: column;
+      color: #0b1b2b;
+      min-height: 0;
+    }
+
+    .order-confirm-title {
+      margin: 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+    }
+
+    .order-confirm-intro {
+      margin: 18px 0 14px 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .order-confirm-divider {
+      width: 100%;
+      height: 1px;
+      background: #d9dde2;
+      margin-bottom: 24px;
+    }
+
+    .order-confirm-cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .order-confirm-cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .order-confirm-product-name {
+      flex: 1;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: #0b1b2b;
+    }
+
+    .order-confirm-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .order-confirm-qty-btn,
+    .order-confirm-remove-btn {
+      width: 38px;
+      height: 38px;
+      border: 2px solid #77b7de;
+      border-radius: 999px;
+      background: #77b7de;
+      color: #ffffff;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      text-align: center;
+    }
+
+    .order-confirm-qty-btn span,
+    .order-confirm-remove-btn span {
+      display: block;
+      line-height: 1;
+      transform: translateY(-1px);
+      pointer-events: none;
+    }
+
+    .order-confirm-qty-btn:hover,
+    .order-confirm-remove-btn:hover {
+      background: #5a9ec8;
+      border-color: #5a9ec8;
+    }
+
+    .order-confirm-item-qty {
+      min-width: 20px;
+      text-align: center;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 22px;
+      color: #0b1b2b;
+    }
+
+    .order-confirm-item-price {
+      min-width: 110px;
+      text-align: center;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 22px;
+      color: #0b1b2b;
+      white-space: nowrap;
+    }
+
+    .order-confirm-empty {
+      margin: 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 20px;
+      color: #617181;
+    }
+
+    .order-confirm-summary-footer {
+      margin-top: auto;
+      border-top: 1px solid #d9dde2;
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+
+    .order-confirm-grand-label {
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #0b1b2b;
+    }
+
+    .order-confirm-grand-total {
+      min-width: 110px;
+      text-align: right;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: #0b1b2b;
+      white-space: nowrap;
+    }
+
+    .order-next-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 20px 48px 24px;
+      color: #0b1b2b;
+      overflow-y: hidden;
+      position: relative;
+    }
+
+    .order-next-title {
+      margin: 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .order-next-intro {
+      margin: 8px 0 14px 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      text-align: left;
+    }
+
+    .order-next-options {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 42px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .order-next-option-wrapper {
+      position: relative;
+    }
+
+    .order-next-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #0b1b2b;
+      cursor: pointer;
+    }
+
+    .order-next-option input {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      accent-color: #77b7de;
+      cursor: pointer;
+    }
+
+    .order-next-later-option-row {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .order-next-later-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 24px;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .order-next-later-selector.show {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .order-next-selector-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .order-next-wheel {
+      width: 92px;
+      height: 132px;
+      border: 1px solid #d5dce3;
+      border-radius: 12px;
+      background: #fff;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .order-next-wheel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .order-next-wheel-date {
+      width: 176px;
+    }
+
+    .order-next-wheel-option {
+      width: 100%;
+      height: 44px;
+      border: none;
+      background: transparent;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: #0b1b2b;
+      cursor: pointer;
+      scroll-snap-align: center;
+      text-align: center;
+      padding: 0;
+    }
+
+    .order-next-wheel-option.is-disabled {
+      color: #9aa6b2;
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    .order-next-wheel-option:focus {
+      outline: none;
+    }
+
+    .order-next-wheel-option.selected {
+      background: #eef4fa;
+      font-weight: 700;
+    }
+
+    .order-next-availability-message {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 4px;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: #555;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .order-next-availability-message.show {
+      display: block;
+    }
+
+    .order-next-comment-section {
+      width: min(760px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      flex: 1;
+      margin-top: 0;
+      padding-bottom: 68px;
+      min-height: 0;
+    }
+
+    .order-next-comment-title {
+      margin: 0 0 14px 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      text-align: left;
+    }
+
+    .order-next-comment-box {
+      width: 100%;
+      min-height: 220px;
+      flex: 1;
+      background: #eef1f4;
+      border: 1px solid #d5dce3;
+      border-radius: 10px;
+      padding: 16px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .order-next-comment-box:focus {
+      outline: none;
+    }
+
+    .order-next-footer {
+      width: auto;
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0;
+      padding-top: 0;
+      position: absolute;
+      right: 32px;
+      bottom: 28px;
+    }
+
+    .order-send-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 20px 48px 24px;
+      color: #0b1b2b;
+      position: relative;
+    }
+
+    .order-send-title {
+      margin: 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .order-send-intro {
+      margin: 8px 0 28px 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      text-align: left;
+    }
+
+    .order-send-options {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: min(640px, 70%);
+    }
+
+    .order-send-option {
+      display: grid;
+      grid-template-columns: 22px auto 1fr;
+      align-items: center;
+      gap: 14px;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #0b1b2b;
+      cursor: pointer;
+    }
+
+    .order-send-option input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      accent-color: #77b7de;
+      cursor: pointer;
+    }
+
+    .order-send-text-input {
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: #0b1b2b;
+      background: #eef1f4;
+      border: 1px solid #d5dce3;
+      border-radius: 8px;
+      padding: 6px 14px;
+      height: 44px;
+      min-height: 44px;
+      max-height: 44px;
+      outline: none;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      overflow-x: hidden;
+      cursor: text;
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .order-send-note {
+      position: absolute;
+      left: 48px;
+      bottom: 32px;
+      max-width: 62%;
+      margin: 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #5b6773;
+      text-align: left;
+    }
+
+    .order-send-note-more {
+      display: block;
+      margin-top: 2px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .order-send-privacy-backdrop {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 10030;
+    }
+
+    .order-send-privacy-backdrop.open {
+      display: block;
+    }
+
+    .order-send-privacy-modal {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 75%;
+      height: 75%;
+      background: #ffffff;
+      border-radius: 12px;
+      z-index: 10031;
+      box-sizing: border-box;
+      padding: 22px 24px 76px;
+      overflow: hidden;
+    }
+
+    .order-send-privacy-modal.open {
+      display: block;
+    }
+
+    .order-send-privacy-ok {
+      position: absolute;
+      right: 24px;
+      bottom: 20px;
+      min-width: 90px;
+    }
+
+    .order-send-privacy-content {
+      height: 100%;
+      overflow-y: auto;
+      padding-right: 8px;
+      color: #0b1b2b;
+      font-family: Aptos, "Segoe UI", sans-serif;
+    }
+
+    .order-send-privacy-logo {
+      display: block;
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      margin: 0 auto 16px;
+      mix-blend-mode: multiply;
+    }
+
+    .order-send-privacy-title {
+      margin: 0 0 14px 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .order-send-privacy-section-title {
+      margin: 18px 0 8px 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .order-send-privacy-text {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    .order-send-privacy-list {
+      margin: 0 0 10px 0;
+      padding-left: 18px;
+    }
+
+    .order-send-privacy-list li {
+      margin: 0 0 6px 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .order-send-success-backdrop {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 10040;
+    }
+
+    .order-send-success-backdrop.open {
+      display: block;
+    }
+
+    .order-send-success-modal {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(520px, 72%);
+      background: #ffffff;
+      border-radius: 12px;
+      z-index: 10041;
+      box-sizing: border-box;
+      padding: 28px 30px 88px;
+    }
+
+    .order-send-success-modal.open {
+      display: block;
+    }
+
+    .order-send-success-title {
+      margin: 0 0 12px 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: #0b1b2b;
+      line-height: 1.2;
+    }
+
+    .order-send-success-intro {
+      margin: 0;
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 21px;
+      font-weight: 400;
+      color: #0b1b2b;
+      line-height: 1.4;
+    }
+
+    .order-send-success-ok {
+      position: absolute;
+      right: 24px;
+      bottom: 20px;
+      min-width: 90px;
+      font-size: 20px;
+      padding: 12px 26px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .order-send-text-input.input-error {
+      border-color: #c1272d;
+      box-shadow: 0 0 0 2px rgba(193, 39, 45, 0.18);
+    }
+
+    @keyframes checkbox-shake {
+      0%   { transform: translateX(0); }
+      20%  { transform: translateX(-6px); }
+      40%  { transform: translateX(6px); }
+      60%  { transform: translateX(-4px); }
+      80%  { transform: translateX(4px); }
+      100% { transform: translateX(0); }
+    }
+
+    .checkbox-error {
+      animation: checkbox-shake 0.4s ease;
+      outline: 2px solid #c1272d;
+      border-radius: 4px;
+    }
+
+    .leave-shop-backdrop {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 10020;
+    }
+
+    .leave-shop-backdrop.open {
+      display: block;
+    }
+
+    .leave-shop-modal {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52%;
+      background: #ffffff;
+      border-radius: 12px;
+      z-index: 10021;
+      padding: 28px 30px 24px;
+      box-sizing: border-box;
+    }
+
+    .leave-shop-modal.open {
+      display: block;
+    }
+
+    .leave-shop-title {
+      margin: 0 0 12px 0;
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #0b1b2b;
+    }
+
+    .leave-shop-text {
+      margin: 0;
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 20px;
+      color: #0b1b2b;
+      line-height: 1.4;
+    }
+
+    .leave-shop-footer {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .breakfast-content,
+    .speisekarte-content,
+    .nachtkarte-content {
+      flex: 1;
+      background: #ffffff;
+      padding: 20px;
+      box-sizing: border-box;
+      /* overflow: auto; removido para evitar scroll desnecessário */
+      position: relative;
+    }
+
+    #page-breakfast .breakfast-sidebar {
+      padding-top: 0;
+    }
+
+    #page-breakfast .breakfast-content {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    #page-breakfast .breakfast-main-image {
+      margin-top: 0;
+    }
+
+    #page-breakfast .breakfast-main-title {
+      margin-top: 4px;
+    }
+
+    #page-breakfast .breakfast-main-text {
+      margin-top: 6px;
+    }
+
+    #page-breakfast .breakfast-selection-content {
+      margin-top: 6px;
+    }
+
+    #page-breakfast .breakfast-selection-intro {
+      margin-top: 8px;
+    }
+
+    .breakfast-main-image {
+      width: calc(100% - 24px);
+      height: 220px;
+      margin: 12px 12px 0 12px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .aptos-12 {
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .aptos-14-bold {
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .aptos-20-bold {
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .aptos-25 {
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: 25px;
+      font-weight: 400;
+    }
+
+    .breakfast-main-title {
+      margin: 12px 12px 0 12px;
+      color: #0b1b2b;
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .breakfast-main-text {
+      margin: 10px 12px 0 12px;
+      color: #0b1b2b;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    .internal-back-btn {
+      position: absolute;
+      top: 4px;
+      left: 8px;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 100;
+    }
+
+    .internal-back-btn:focus-visible {
+      outline: 2px solid #f7f3e9;
+      outline-offset: 2px;
+    }
+
+    .half-popup {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 66.666%;
+      height: 66.666%;
+      background: #ffffff;
+      border-radius: 12px;
+      z-index: 10000;
+    }
+
+    /* Tamanho maior só para Baur au Lac */
+    .half-popup.baur-popup-size {
+      width: 72%;
+      height: 74%;
+    }
+
+    .half-popup.open {
+      display: flex;
+      flex-direction: column;
+      padding: 36px 40px 32px;
+      box-sizing: border-box;
+    }
+
+    #half-popup-2.open,
+    #hg-kaffee-1.open {
+      width: 72%;
+      height: 76%;
+    }
+
+    #half-popup-3.open,
+    #hg-kaffee-2.open {
+      width: 62%;
+      height: 64%;
+    }
+
+    #hg-tee-3.open,
+    #hg-milch-2.open {
+      width: 48%;
+      height: 46%;
+    }
+
+    #half-popup-3.open.popup3-tea-mode {
+      width: 48%;
+      height: 46%;
+    }
+
+    #half-popup-4.open,
+    #hg-kaffee-3.open,
+    #hg-tee-4.open,
+    #hg-schokolade-3.open,
+    #hg-milch-1.open {
+      width: 72%;
+      height: 76%;
+    }
+
+    #half-popup-5.open,
+    #hg-kaffee-4.open,
+    #hg-tee-5.open,
+    #hg-schokolade-4.open,
+    #hg-milch-3.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #half-popup-6.open,
+    #hg-tee-1.open {
+      width: 76%;
+      height: 82%;
+    }
+
+    #power-bowl-popup.open {
+      width: 76%;
+      height: 82%;
+    }
+
+    #power-bowl-summary-popup.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #warme-speisen-popup.open {
+      width: 76%;
+      height: 82%;
+    }
+
+    #warme-speisen-summary-popup.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #gekochte-eier-popup.open {
+      width: 62%;
+      height: 64%;
+    }
+
+    #gekochte-eier-summary-popup.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #omelette-summary-popup.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #ruehrei-summary-popup.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #egg-benedict-popup.open {
+      width: 60%;
+      height: 48%;
+    }
+
+    #egg-benedict-summary-popup.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #spiegeleier-summary-popup.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #spiegeleier-popup.open {
+      width: 60%;
+      height: 62%;
+    }
+
+    #spiegeleier-popup .popup-2-options {
+      width: 98%;
+      gap: 14px;
+    }
+
+    #spiegeleier-popup .popup-2-options .popup-option-btn {
+      padding: 11px 24px;
+      font-size: 19px;
+      border-radius: 9px;
+    }
+
+    #spiegeleier-popup .popup-2-options .popup-checkbox {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+    }
+
+    #egg-benedict-popup .popup-2-options {
+      gap: 14px;
+      width: 97%;
+    }
+
+    #egg-benedict-popup .popup-2-options .popup-option-btn {
+      padding: 18px 20px;
+      font-size: 19px;
+    }
+
+    #gekochte-eier-popup .popup-2-options {
+      width: 97%;
+      gap: 11px;
+    }
+
+    #gekochte-eier-popup .popup-2-options .popup-option-btn {
+      padding: 13px 22px;
+      font-size: 19px;
+      border-radius: 9px;
+    }
+
+    #gekochte-eier-popup .popup-2-options .popup-checkbox {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+    }
+
+    #ingwer-shot-popup.open {
+      width: 48%;
+      height: auto;
+      max-height: 42%;
+      padding: 28px 30px 24px;
+    }
+
+    #frische-obstsaft-summary-popup.open,
+    #smoothies-summary-popup.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #marmelade-popup.open {
+      width: 76%;
+      height: 82%;
+    }
+
+    #marmelade-popup .popup-6-options .popup-option-btn {
+      padding: 3px 14px;
+      font-size: 19px;
+      line-height: 1.1;
+      justify-content: center;
+      text-align: center;
+    }
+
+    #marmelade-popup .popup-6-options .popup-option-btn .popup-checkbox {
+      display: none;
+    }
+
+    #marmelade-popup .popup-6-options .popup-option-btn .popup-option-label {
+      flex: 0 1 auto;
+      width: 100%;
+      text-align: center;
+    }
+
+    #marmelade-popup .popup-btn-abbrechen,
+    #marmelade-popup .popup-btn-weiter,
+    #marmelade-summary-popup .popup-btn-abbrechen,
+    #marmelade-summary-popup .popup-btn-weiter {
+      font-size: 18px;
+    }
+
+    #marmelade-summary-popup.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #joghurt-popup.open {
+      width: 60%;
+      height: 70%;
+    }
+
+    #joghurt-summary-popup.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #frische-fruechteauswahl-summary-popup.open {
+      width: 58%;
+      height: auto;
+      max-height: 66.67vh;
+    }
+
+    #frische-fruechteauswahl-popup.open {
+      width: 76%;
+      height: 82%;
+    }
+
+    #frische-fruechteauswahl-popup .popup-6-options {
+      overflow-y: auto;
+      align-content: flex-start;
+      padding-right: 6px;
+    }
+
+    #joghurt-popup .popup-8-options .popup-option-btn {
+      width: 96%;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .marmelade-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .marmelade-divider {
+      width: 100%;
+      height: 0;
+      margin-top: 20px;
+      border-top: 2px dotted rgba(119, 183, 222, 0.8);
+    }
+
+    .marmelade-slot {
+      min-height: 86px;
+      border: 2px solid #c8dcea;
+      border-radius: 8px;
+      background: #f8fbff;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 30px 10px 10px;
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 24px;
+      color: #0b1b2b;
+      text-align: center;
+    }
+
+    .marmelade-slot-text {
+      width: 100%;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .marmelade-slot-remove {
+      display: none;
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 999px;
+      background: #d92c2c;
+      color: #ffffff;
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 22px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      text-align: center;
+    }
+
+    .marmelade-slot.filled .marmelade-slot-remove {
+      display: inline-flex;
+    }
+
+    .marmelade-slot.filled {
+      border-color: #77b7de;
+      background: #e9f3fb;
+    }
+
+    .popup-title {
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 30px;
+      font-weight: bold;
+      color: #0b1b2b;
+      margin: 0 0 10px 0;
+    }
+
+    .popup-intro {
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 18px;
+      font-weight: normal;
+      color: #0b1b2b;
+      margin: 0 0 36px 0;
+    }
+
+    .popup-options {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      justify-content: flex-start;
+      padding-top: 8px;
+    }
+
+    .popup-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .popup-baur-close-test {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      background: #be2323;
+      color: #ffffff;
+      font-size: 24px;
+      line-height: 34px;
+      text-align: center;
+      cursor: pointer;
+      padding: 0;
+      z-index: 3;
+    }
+
+    .popup-baur-close-test:hover {
+      background: #a91e1e;
+    }
+
+    .half-popup.baur-flow .popup-baur-close-test {
+      display: inline-block;
+    }
+
+    .half-popup.american-flow .popup-baur-close-test {
+      display: inline-block;
+    }
+
+    .half-popup.kontinental-flow .popup-baur-close-test {
+      display: inline-block;
+    }
+
+    #hg-kaffee-1 .popup-baur-close-test,
+    #hg-kaffee-2 .popup-baur-close-test,
+    #hg-kaffee-3 .popup-baur-close-test,
+    #hg-kaffee-4 .popup-baur-close-test {
+      display: inline-block;
+    }
+
+    #hg-tee-1 .popup-baur-close-test,
+    #hg-tee-2 .popup-baur-close-test,
+    #hg-tee-3 .popup-baur-close-test,
+    #hg-tee-4 .popup-baur-close-test,
+    #hg-tee-5 .popup-baur-close-test {
+      display: inline-block;
+    }
+
+    #hg-schokolade-1 .popup-baur-close-test,
+    #hg-schokolade-2 .popup-baur-close-test,
+    #hg-schokolade-3 .popup-baur-close-test,
+    #hg-schokolade-4 .popup-baur-close-test {
+      display: inline-block;
+    }
+
+    #hg-milch-1 .popup-baur-close-test,
+    #hg-milch-2 .popup-baur-close-test,
+    #hg-milch-3 .popup-baur-close-test {
+      display: inline-block;
+    }
+
+    #frische-obstsaft-popup .popup-baur-close-test,
+    #frische-obstsaft-summary-popup .popup-baur-close-test,
+    #smoothies-popup .popup-baur-close-test,
+    #smoothies-summary-popup .popup-baur-close-test,
+    #marmelade-popup .popup-baur-close-test,
+    #marmelade-summary-popup .popup-baur-close-test,
+    #half-popup-11 .popup-baur-close-test,
+    #power-bowl-popup .popup-baur-close-test,
+    #power-bowl-summary-popup .popup-baur-close-test,
+    #warme-speisen-popup .popup-baur-close-test,
+    #warme-speisen-summary-popup .popup-baur-close-test,
+    #gekochte-eier-popup .popup-baur-close-test,
+    #gekochte-eier-summary-popup .popup-baur-close-test,
+    #half-popup-15 .popup-baur-close-test,
+    #half-popup-16 .popup-baur-close-test,
+    #half-popup-17 .popup-baur-close-test,
+    #half-popup-18 .popup-baur-close-test,
+    #omelette-summary-popup .popup-baur-close-test,
+    #ruehrei-summary-popup .popup-baur-close-test,
+    #egg-benedict-popup .popup-baur-close-test,
+    #egg-benedict-summary-popup .popup-baur-close-test,
+    #half-popup-7 .popup-baur-close-test,
+    #spiegeleier-popup .popup-baur-close-test,
+    #spiegeleier-summary-popup .popup-baur-close-test,
+    #joghurt-popup .popup-baur-close-test,
+    #joghurt-summary-popup .popup-baur-close-test,
+    #frische-fruechteauswahl-popup .popup-baur-close-test,
+    #frische-fruechteauswahl-summary-popup .popup-baur-close-test {
+      display: inline-block;
+    }
+
+    #half-popup-17.open .popup-baur-close-test {
+      display: inline-block !important;
+    }
+
+    .half-popup.baur-flow button[id$='-abbrechen']:not(#popup-abbrechen) {
+      display: none;
+    }
+
+    .half-popup.american-flow button[id$='-abbrechen']:not(#popup-abbrechen) {
+      display: none;
+    }
+
+    .half-popup.kontinental-flow button[id$='-abbrechen']:not(#popup-abbrechen) {
+      display: none;
+    }
+
+    .popup-btn-abbrechen {
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+      background: #77b7de;
+      border: 2px solid #77b7de;
+      border-radius: 8px;
+      padding: 10px 28px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.15s;
+    }
+
+    .popup-btn-abbrechen:hover {
+      background: #5a9ec8;
+      border-color: #5a9ec8;
+    }
+
+    .popup-btn-weiter {
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+      background: #77b7de;
+      border: 2px solid #77b7de;
+      border-radius: 8px;
+      padding: 10px 28px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.15s, opacity 0.15s;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .popup-btn-weiter.enabled {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .popup-btn-weiter.enabled:hover {
+      background: #5a9ec8;
+      border-color: #5a9ec8;
+    }
+
+    .popup-option-btn {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: 70%;
+      padding: 16px 24px;
+      background: #f0f4f8;
+      border: 2px solid #c8dcea;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 18px;
+      color: #0b1b2b;
+      transition: background 0.15s, border-color 0.15s;
+      text-align: left;
+      user-select: none;
+    }
+
+    .popup-option-btn.selected {
+      background: #cce3f5;
+      border-color: #77b7de;
+      color: #0b1b2b;
+    }
+
+    .popup-checkbox {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 5px;
+      border: 2px solid #77b7de;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .popup-option-btn.selected .popup-checkbox {
+      background: #77b7de;
+      border-color: #5a9ec8;
+    }
+
+    .popup-checkbox svg {
+      display: none;
+    }
+
+    .popup-option-btn.selected .popup-checkbox svg {
+      display: block;
+    }
+
+    .popup-option-label {
+      flex: 1;
+    }
+
+    .popup-2-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    .popup-2-body .popup-intro {
+      margin: 0 0 10px 0;
+    }
+
+    .popup-2-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      padding-right: 0;
+      width: 74%;
+      align-self: flex-start;
+    }
+
+    .popup-2-options .popup-option-btn {
+      width: 100%;
+      padding: 8px 15px;
+      gap: 12px;
+      font-size: 17px;
+      border-radius: 8px;
+    }
+
+    .popup-2-options .popup-checkbox {
+      width: 21px;
+      height: 21px;
+      min-width: 21px;
+      border-radius: 4px;
+    }
+
+    .popup-footer.popup-2-footer {
+      margin-top: 10px;
+    }
+
+    .popup-3-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .popup-3-options {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-start;
+      padding-top: 4px;
+    }
+
+    .popup-3-options .popup-option-btn {
+      width: 78%;
+      padding: 15px 22px;
+      font-size: 18px;
+    }
+
+    #half-popup-3.popup3-tea-mode .popup-3-options .popup-option-btn {
+      width: 84%;
+      padding: 17px 24px;
+      font-size: 19px;
+    }
+
+    .popup-4-body .popup-intro {
+      margin: 0 0 8px 0;
+    }
+
+    .popup-4-body {
+      width: 100%;
+    }
+
+    .popup-4-options {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
+      flex: 1;
+      justify-content: flex-start;
+      padding-top: 0;
+      overflow: hidden;
+    }
+
+    .popup-4-options .popup-option-btn {
+      width: 100%;
+      padding: 12px 18px;
+      gap: 12px;
+      font-size: 18px;
+      border-radius: 8px;
+    }
+
+    #half-popup-4 .popup-footer.popup-2-footer {
+      margin-top: 6px;
+    }
+
+    #hg-milch-1 .popup-4-options {
+      gap: 6px;
+    }
+
+    #hg-milch-1 .popup-4-options .popup-option-btn {
+      padding: 10px 15px;
+      font-size: 16px;
+      gap: 10px;
+    }
+
+    #hg-milch-1 .popup-4-options .popup-checkbox {
+      width: 21px;
+      height: 21px;
+      min-width: 21px;
+    }
+
+    #hg-milch-1.cerealien-no-wasser .popup-4-options {
+      gap: 7px;
+    }
+
+    #hg-milch-1.cerealien-no-wasser .popup-4-options .popup-option-btn {
+      padding: 12px 16px;
+      font-size: 17px;
+      gap: 11px;
+    }
+
+    #hg-milch-1.cerealien-no-wasser .popup-4-options .popup-checkbox {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+    }
+
+    .popup-6-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    .popup-6-body .popup-intro {
+      margin: 0 0 10px 0;
+    }
+
+    .popup-6-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      align-content: stretch;
+    }
+
+    .popup-6-options .popup-option-btn {
+      width: 100%;
+      padding: 11px 14px;
+      gap: 10px;
+      font-size: 17px;
+      border-radius: 8px;
+    }
+
+    .popup-6-options .popup-checkbox {
+      width: 21px;
+      height: 21px;
+      min-width: 21px;
+      border-radius: 4px;
+    }
+
+    .popup-footer.popup-6-footer {
+      margin-top: 10px;
+    }
+
+    #half-popup-7.open {
+      width: 76%;
+      height: 82%;
+    }
+
+    #hg-tee-2.open {
+      width: 70%;
+      height: 64%;
+    }
+
+    .popup-7-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .popup-7-body .popup-intro {
+      margin: 0 0 18px 0;
+    }
+
+    .popup-7-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      align-content: stretch;
+    }
+
+    #half-popup-11 .popup-7-options {
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+
+    .popup-7-options .popup-option-btn {
+      width: 100%;
+      padding: 10px 14px;
+      gap: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+    }
+
+    .popup-6-options .popup-option-price {
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0b1b2b;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
+    .popup-2-options .popup-option-price {
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0b1b2b;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
+    .popup-7-options .popup-option-price {
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0b1b2b;
+      white-space: nowrap;
+    }
+
+    .popup-8-options .popup-option-price {
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0b1b2b;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
+    .popup-footer.popup-7-footer {
+      margin-top: 10px;
+    }
+
+    #half-popup-15.open {
+      width: 76%;
+      height: 82%;
+    }
+
+    #half-popup-16.open {
+      width: 62%;
+      height: 58%;
+    }
+
+    #half-popup-17.open {
+      width: 62%;
+      height: 66%;
+    }
+
+    #half-popup-17.baur-popup17-size.open {
+      height: 60%;
+    }
+
+    #half-popup-17.american-popup17-size.open {
+      height: 60%;
+    }
+
+    #half-popup-17 .popup-8-options .popup-option-btn {
+      width: 92%;
+      padding: 16px 32px;
+    }
+
+    #half-popup-17 .popup-footer.popup-8-footer .popup-btn-abbrechen,
+    #half-popup-17 .popup-footer.popup-8-footer .popup-btn-weiter {
+      padding: 10px 54px;
+    }
+
+    #half-popup-18.open {
+      width: 76%;
+      height: 82%;
+    }
+
+    .popup-15-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .popup-15-body .popup-intro {
+      margin: 0 0 14px 0;
+    }
+
+    .popup-15-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      align-content: stretch;
+    }
+
+    .popup-15-options .popup-option-btn {
+      width: 100%;
+      padding: 10px 14px;
+      gap: 10px;
+      font-size: 17px;
+      border-radius: 8px;
+    }
+
+    .popup-footer.popup-15-footer {
+      margin-top: 10px;
+    }
+
+    #half-popup-8.open,
+    #hg-schokolade-1.open {
+      width: 60%;
+      height: 58%;
+    }
+
+    .popup-8-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .popup-8-body .popup-intro {
+      margin: 0 0 16px 0;
+    }
+
+    .popup-8-options {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px; /* slightly reduced gap for more options */
+      flex: 1;
+      justify-content: flex-start;
+      padding-top: 2px;
+    }
+
+    .popup-8-options .popup-option-btn {
+      width: 76%;
+      padding: 13px 20px;
+      font-size: 17.5px;
+    }
+
+    /* Botões maiores só para Baur au Lac */
+    .half-popup.baur-popup-size .popup-8-options .popup-option-btn {
+      width: 91%;
+      padding: 13px 24px;
+      font-size: 19px;
+    }
+
+    .popup-footer.popup-8-footer {
+      margin-top: 16px;
+    }
+
+    #half-popup-9.open,
+    #hg-schokolade-2.open {
+      width: 56%;
+      height: 45%;
+    }
+
+    .popup-9-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .popup-9-body .popup-intro {
+      margin: 0 0 16px 0;
+    }
+
+    .popup-9-options {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      justify-content: flex-start;
+      padding-top: 4px;
+    }
+
+    .popup-9-options .popup-option-btn {
+      width: 78%;
+      padding: 14px 22px;
+      font-size: 18px;
+    }
+
+    .popup-footer.popup-9-footer {
+      margin-top: 16px;
+    }
+
+    #half-popup-12.open {
+      width: 54%;
+      height: 44%;
+      padding: 30px 34px 24px;
+    }
+
+    #half-popup-12 .popup-9-options {
+      gap: 14px;
+      padding-top: 8px;
+    }
+
+    #half-popup-12 .popup-9-options .popup-option-btn {
+      width: 84%;
+      padding: 16px 24px;
+      font-size: 20px;
+    }
+
+    #half-popup-10.open {
+      width: 62%;
+      height: 64%;
+    }
+
+    .popup-10-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .popup-10-body .popup-intro {
+      margin: 0 0 10px 0;
+    }
+
+    .popup-10-options {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-start;
+      padding-top: 4px;
+    }
+
+    .popup-10-options .popup-option-btn {
+      width: 78%;
+      padding: 12px 18px;
+      font-size: 17px;
+    }
+
+    .popup-footer.popup-10-footer {
+      margin-top: 10px;
+    }
+
+    .popup-summary-list {
+      display: block;
+      flex: 1;
+      margin-top: 8px;
+      max-height: calc(66.67vh - 180px);
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .popup-5-intro {
+      margin: 0 0 16px 0;
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 18px;
+      color: #0b1b2b;
+    }
+
+    .popup-summary-list ul {
+      margin: 0;
+      padding-left: 24px;
+    }
+
+    .popup-summary-item {
+      display: list-item;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 18px;
+      color: #0b1b2b;
+      line-height: 1.5;
+    }
+
+    .popup-summary-label {
+      font-weight: bold;
+      margin-right: 6px;
+    }
+
+    .popup-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #half-popup-2 .popup-footer,
+    #half-popup-3 .popup-footer,
+    #half-popup-4 .popup-footer,
+    #half-popup-5 .popup-footer,
+    #half-popup-6 .popup-footer,
+    #half-popup-7 .popup-footer,
+    #half-popup-8 .popup-footer,
+    #half-popup-9 .popup-footer,
+    #half-popup-10 .popup-footer,
+    #half-popup-11 .popup-footer,
+    #half-popup-12 .popup-footer,
+    #half-popup-13 .popup-footer,
+    #half-popup-14 .popup-footer,
+    #half-popup-15 .popup-footer,
+    #half-popup-16 .popup-footer,
+    #half-popup-17 .popup-footer,
+    #half-popup-18 .popup-footer {
+      justify-content: flex-start;
+      gap: 12px;
+    }
+
+    #half-popup-2 .popup-footer .popup-btn-weiter,
+    #half-popup-3 .popup-footer .popup-btn-weiter,
+    #half-popup-4 .popup-footer .popup-btn-weiter,
+    #half-popup-5 .popup-footer .popup-btn-weiter,
+    #half-popup-6 .popup-footer .popup-btn-weiter,
+    #half-popup-7 .popup-footer .popup-btn-weiter,
+    #half-popup-8 .popup-footer .popup-btn-weiter,
+    #half-popup-9 .popup-footer .popup-btn-weiter,
+    #half-popup-10 .popup-footer .popup-btn-weiter,
+    #half-popup-11 .popup-footer .popup-btn-weiter,
+    #half-popup-12 .popup-footer .popup-btn-weiter,
+    #half-popup-13 .popup-footer .popup-btn-weiter,
+    #half-popup-14 .popup-footer .popup-btn-weiter,
+    #half-popup-15 .popup-footer .popup-btn-weiter,
+    #half-popup-16 .popup-footer .popup-btn-weiter,
+    #half-popup-17 .popup-footer .popup-btn-weiter,
+    #half-popup-18 .popup-footer .popup-btn-weiter {
+      margin-left: auto;
+    }
+
+    .popup-4-options .popup-checkbox {
+      width: 21px;
+      height: 21px;
+      min-width: 21px;
+      border-radius: 4px;
+    }
+
+    .popup-2-decaf {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .popup-2-decaf-title {
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      color: #0b1b2b;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .popup-2-decaf-row {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .popup-switch {
+      position: relative;
+      display: inline-block;
+      width: 82px;
+      height: 44px;
+    }
+
+    .popup-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .popup-switch-slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: #d8d8d8;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .popup-switch-slider::before {
+      content: '';
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      left: 4px;
+      top: 4px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s;
+    }
+
+    .popup-switch-slider::after {
+      content: 'Nein';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Segoe UI', Aptos, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      color: #7a7a7a;
+      transition: all 0.2s;
+    }
+
+    .popup-switch input:checked + .popup-switch-slider {
+      background: #69d55a;
+    }
+
+    .popup-switch input:checked + .popup-switch-slider::before {
+      transform: translateX(38px);
+    }
+
+    .popup-switch input:checked + .popup-switch-slider::after {
+      content: 'Ja';
+      left: 14px;
+      right: auto;
+      color: #ffffff;
+    }
+
+    .half-popup-backdrop {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 9999;
+    }
+
+    .half-popup-backdrop.open {
+      display: block;
+    }
+
+/* =========================================== */
+/* BROTAUSWAHL OPTION BUTTONS */
+/* =========================================== */
+
+.brotauswahl-option {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 78%;
+  max-width: 320px;
+  padding: 16px 24px;
+  background: #f0f4f8;
+  border: 2px solid #c8dcea;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Segoe UI', Aptos, sans-serif;
+  margin: 0 auto;
+  transition: all 0.2s ease;
+}
+
+.brotauswahl-option:hover {
+  background: #e1ecf5;
+  border-color: #a8c6de;
+  transform: translateY(-1px);
+}
+
+.brotauswahl-option .popup-checkbox {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border: 2px solid #a8c6de;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+}
+
+.brotauswahl-option .popup-option-label {
+  flex: 1;
+  font-size: 18px;
+  color: #0b1b2b;
+  text-align: left;
+  font-weight: normal;
+}
+
+/* Estilo para quando um botão é selecionado */
+.brotauswahl-option.selected {
+  background: #cce3f5;
+  border-color: #77b7de;
+}
+
+.brotauswahl-option.selected .popup-checkbox {
+  background: #77b7de;
+  border-color: #5a9ec8;
+}
+
+.brotauswahl-option.selected .popup-checkbox::after {
+  content: "✓";
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+
+/* =========================================== */
+/* LARGER POPUP STYLES */
+/* =========================================== */
+
+.half-popup.large-popup {
+  width: 70% !important;
+  height: 80% !important;
+  max-width: 800px !important;
+  max-height: 650px !important;
+}
+
+.half-popup.large-popup .popup-6-options {
+  max-height: 500px !important;
+  overflow-y: auto !important;
+  padding-right: 10px !important;
+}
+
+.half-popup.large-popup .popup-option-btn {
+  width: 85% !important;
+  max-width: 350px !important;
+  padding: 14px 22px !important;
+  font-size: 17px !important;
+}
+
+.half-popup.large-popup .popup-checkbox {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+}
+
+
+
+/* FORÇAR OPÇÕES MAIS PEQUENAS EM ALTURA */
+#frische-obstsaft-popup.large-popup .popup-option-btn {
+  width: 100% !important;
+  max-width: none !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  padding: 10px 15px !important;
+  margin: 0 !important;
+  justify-content: flex-start !important;
+  font-size: 17px !important;
+}
+
+#frische-obstsaft-popup.large-popup .popup-checkbox {
+  height: 20px !important;
+  width: 20px !important;
+  min-height: 20px !important;
+  min-width: 20px !important;
+}
+
+#frische-obstsaft-popup.large-popup .popup-option-label {
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+}
+
+
+/* LAYOUT EM GRID PARA OPÇÕES */
+#frische-obstsaft-popup.large-popup .popup-6-options {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 8px 16px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 12px !important;
+  height: auto !important;
+}
+
+#frische-obstsaft-popup.large-popup .popup-option-btn {
+  width: 100% !important;
+  max-width: none !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  padding: 10px 15px !important;
+  margin: 0 !important;
+  justify-content: flex-start !important;
+  font-size: 17px !important;
+}
+
+#frische-obstsaft-popup.large-popup .popup-option-label {
+  font-size: 16px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+
+
+/* BLOQUEAR CLIQUE NO BACKDROP */
+#half-popup-backdrop {
+  pointer-events: none !important;
+}
+
+#half-popup-backdrop.open {
+  pointer-events: none !important;
+}
+
+.half-popup-backdrop {
+  pointer-events: none !important;
+}
